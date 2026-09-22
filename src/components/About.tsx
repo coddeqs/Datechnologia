@@ -26,10 +26,10 @@ export const About: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col justify-between glass-panel rounded-2xl p-5 sm:p-8 border border-slate-800 bg-slate-900/60">
             <div className="space-y-4 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed">
               <p>
-                Sou <strong className="text-white font-semibold">Davi Marçal</strong>, desenvolvedor de software e criador da <strong className="text-cyan-400 font-semibold">datechnologia</strong>. Minha missão é ajudar profissionais, comércios e empresas a transformarem ideias e necessidades operacionais em soluções digitais que funcionam de verdade.
+                Nós da <strong className="text-cyan-400 font-semibold">datechnologia</strong> desenvolvemos soluções digitais sob medida com uma missão clara: ajudar profissionais, comércios e empresas a transformarem ideias e necessidades operacionais em sistemas que funcionam de verdade.
               </p>
               <p className="text-slate-400 text-xs sm:text-base">
-                Trabalho desde o desenvolvimento visual de sites e aplicativos fáceis de usar até a integração inteligente de sistemas com sensores e automação. Você conta com um profissional dedicado que entende sua meta, planeja a melhor solução e acompanha todo o processo com transparência e agilidade.
+                Atuamos desde o desenvolvimento visual de sites e aplicativos intuitivos até a integração inteligente de sistemas com sensores e automação. Você conta com uma equipe dedicada que entende sua meta, planeja a melhor solução e acompanha todo o processo com transparência e agilidade.
               </p>
               <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-cyan-500/20 text-xs sm:text-sm text-cyan-200 font-mono flex items-start gap-3">
                 <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 shrink-0 mt-0.5" />

@@ -21,7 +21,7 @@ export const PROFILE_INFO = {
   instagramHandle: '@da.technologia',
   location: 'Brasília - DF (Atendimento para todo o Brasil)',
   availability: 'Disponível para Novos Projetos',
-  bio: 'Desenvolvo soluções digitais sob medida para empresas e empreendedores: desde sites rápidos e sistemas de gestão até aplicativos de celular e automações com equipamentos conectados. Meu compromisso é entregar tecnologia funcional, estável e que gere economia de tempo e aumento de vendas.',
+  bio: 'Desenvolvemos soluções digitais sob medida para empresas e empreendedores: desde sites rápidos e sistemas de gestão até aplicativos de celular e automações com equipamentos conectados. Nosso compromisso é entregar tecnologia funcional, estável e que gere economia de tempo e aumento de vendas.',
   motto: 'Transformando necessidades reais em tecnologia eficiente, clara e descomplicada para o seu negócio.'
 };
 

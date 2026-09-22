@@ -15,8 +15,8 @@ export const Footer: React.FC = () => {
           {/* Col 1: Brand info */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <Logo size={38} />
-              <div className="font-extrabold text-xl text-white tracking-tight font-mono">
+              <Logo size={40} />
+              <div className="font-extrabold text-xl text-white tracking-tight font-['Space_Grotesk']">
                 da<span className="text-cyan-400">technologia</span>
               </div>
             </div>

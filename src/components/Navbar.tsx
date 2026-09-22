@@ -56,15 +56,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           className="flex items-center gap-3 text-left group focus:outline-none cursor-pointer"
         >
           <div className="flex items-center justify-center transition-transform group-hover:scale-105">
-            <Logo size={42} />
+            <Logo size={40} />
           </div>
-          <div>
-            <div className="font-extrabold text-xl tracking-tight text-white flex items-center gap-0.5 font-mono">
+          <div className="flex flex-col">
+            <div className="font-extrabold text-xl tracking-tight text-white flex items-center font-['Space_Grotesk'] leading-none">
               <span>da</span>
               <span className="text-cyan-400">technologia</span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse ml-1"></span>
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse ml-1.5"></span>
             </div>
-            <div className="text-[11px] font-mono text-slate-400 tracking-wider uppercase -mt-0.5">
+            <div className="text-[10px] font-mono text-slate-400 tracking-wider uppercase mt-1">
               Soluções em Tecnologia
             </div>
           </div>

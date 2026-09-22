@@ -4,128 +4,231 @@ interface LogoProps {
   className?: string;
   size?: number;
   glow?: boolean;
+  variant?: 'mark' | 'card';
 }
 
 export const Logo: React.FC<LogoProps> = ({
   className = '',
-  size = 40,
+  size = 44,
   glow = true,
+  variant = 'mark',
 }) => {
+  if (variant === 'card') {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 512 512"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={`inline-block select-none transition-all duration-300 ${
+          glow ? 'drop-shadow-[0_0_18px_rgba(0,245,255,0.45)]' : ''
+        } ${className}`}
+      >
+        <defs>
+          <radialGradient id="bgGlowCard" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#0c1730" />
+            <stop offset="70%" stopColor="#050814" />
+            <stop offset="100%" stopColor="#02040a" />
+          </radialGradient>
+
+          <linearGradient id="cyanNeonCard" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#00f5ff" />
+            <stop offset="100%" stopColor="#0ea5e9" />
+          </linearGradient>
+
+          <linearGradient id="purpleLightningCard" x1="70" y1="20" x2="130" y2="190" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#c084fc" />
+            <stop offset="50%" stopColor="#9333ea" />
+            <stop offset="100%" stopColor="#7e22ce" />
+          </linearGradient>
+
+          <linearGradient id="purpleGlowCard" x1="100" y1="20" x2="100" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#f3e8ff" />
+            <stop offset="60%" stopColor="#c084fc" />
+            <stop offset="100%" stopColor="#9333ea" />
+          </linearGradient>
+
+          <filter id="neonCyanGlowCard" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="neonPurpleGlowCard" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <rect width="512" height="512" rx="96" fill="url(#bgGlowCard)" />
+        <rect x="4" y="4" width="504" height="504" rx="92" stroke="#00f5ff" strokeOpacity="0.25" strokeWidth="4" />
+
+        <g transform="translate(76, 76) scale(1.8)">
+          <path d="M 68 36 L 40 36 L 40 88" stroke="url(#cyanNeonCard)" strokeWidth="10" strokeLinecap="square" strokeLinejoin="miter" filter="url(#neonCyanGlowCard)" />
+          <path d="M 88 36 L 126 36 L 162 72 L 162 92" stroke="url(#cyanNeonCard)" strokeWidth="10" strokeLinecap="square" strokeLinejoin="miter" filter="url(#neonCyanGlowCard)" />
+          <path d="M 72 62 L 62 62 L 62 88" stroke="url(#cyanNeonCard)" strokeWidth="8" strokeLinecap="square" strokeLinejoin="miter" opacity="0.9" />
+          <path d="M 40 112 L 40 164 L 68 164" stroke="url(#cyanNeonCard)" strokeWidth="10" strokeLinecap="square" strokeLinejoin="miter" filter="url(#neonCyanGlowCard)" />
+          <path d="M 62 112 L 62 138 L 72 138" stroke="url(#cyanNeonCard)" strokeWidth="8" strokeLinecap="square" strokeLinejoin="miter" opacity="0.9" />
+          <path d="M 162 108 L 162 128 L 126 164 L 88 164" stroke="url(#cyanNeonCard)" strokeWidth="10" strokeLinecap="square" strokeLinejoin="miter" filter="url(#neonCyanGlowCard)" />
+          <path d="M 126 62 L 140 76 L 140 90" stroke="url(#cyanNeonCard)" strokeWidth="6" strokeLinecap="square" opacity="0.75" />
+          <path d="M 140 110 L 140 124 L 126 138" stroke="url(#cyanNeonCard)" strokeWidth="6" strokeLinecap="square" opacity="0.75" />
+
+          <polygon points="122,22 88,96 118,96 78,178 132,90 102,90" fill="url(#purpleLightningCard)" filter="url(#neonPurpleGlowCard)" />
+          <polygon points="122,22 88,96 118,96 78,178 132,90 102,90" fill="none" stroke="url(#purpleGlowCard)" strokeWidth="3.5" strokeLinejoin="round" />
+        </g>
+      </svg>
+    );
+  }
+
+  // Standalone official logo mark with tight, optically centered viewBox
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="16 12 170 176"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={`inline-block select-none transition-all duration-300 ${
-        glow ? 'drop-shadow-[0_0_16px_rgba(6,182,212,0.45)]' : ''
+        glow ? 'drop-shadow-[0_0_12px_rgba(0,245,255,0.5)]' : ''
       } ${className}`}
     >
       <defs>
-        {/* Subtle Badge Surface Gradient */}
-        <linearGradient id="daBadgeGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0B132B" stopOpacity="0.95" />
-          <stop offset="50%" stopColor="#070C1E" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#030712" stopOpacity="0.98" />
+        {/* Cyan Neon Gradient */}
+        <linearGradient id="cyanNeonMark" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#00f5ff" />
+          <stop offset="100%" stopColor="#0ea5e9" />
         </linearGradient>
 
-        {/* Outer Glow Border Gradient */}
-        <linearGradient id="daBorderGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.8" />
-          <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#818CF8" stopOpacity="0.6" />
+        {/* Purple / Violet Lightning Gradient */}
+        <linearGradient id="purpleLightningMark" x1="70" y1="20" x2="130" y2="190" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#c084fc" />
+          <stop offset="50%" stopColor="#9333ea" />
+          <stop offset="100%" stopColor="#7e22ce" />
         </linearGradient>
 
-        {/* Primary D Arch Neon Gradient */}
-        <linearGradient id="daNeonGrad" x1="20" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00F5FF" />
-          <stop offset="45%" stopColor="#0EA5E9" />
-          <stop offset="100%" stopColor="#6366F1" />
+        {/* Lightning Inner Highlight */}
+        <linearGradient id="purpleGlowMark" x1="100" y1="20" x2="100" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#f3e8ff" />
+          <stop offset="60%" stopColor="#c084fc" />
+          <stop offset="100%" stopColor="#9333ea" />
         </linearGradient>
 
-        {/* Stem Gradient */}
-        <linearGradient id="daStemGrad" x1="24" y1="20" x2="24" y2="80" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#0284C7" />
-        </linearGradient>
+        {/* Glow Filters */}
+        <filter id="neonCyanGlowMark" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
 
-        {/* Tech Chevron Core Highlight */}
-        <linearGradient id="daCoreGrad" x1="42" y1="36" x2="68" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="50%" stopColor="#67E8F9" />
-          <stop offset="100%" stopColor="#38BDF8" />
-        </linearGradient>
+        <filter id="neonPurpleGlowMark" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
-      {/* --- Badge Base (Modern Squircle Frame) --- */}
-      <rect
-        x="3"
-        y="3"
-        width="94"
-        height="94"
-        rx="22"
-        fill="url(#daBadgeGrad)"
-        stroke="url(#daBorderGrad)"
-        strokeWidth="1.75"
+      {/* --- Outer Segmented Cyber "D" Shape (Cyan) --- */}
+
+      {/* Top Left Bracket */}
+      <path
+        d="M 68 36 L 40 36 L 40 88"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="10"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        filter="url(#neonCyanGlowMark)"
       />
 
-      {/* Subtle Inner Accent Grid / Circuit Ring */}
-      <rect
-        x="8"
-        y="8"
-        width="84"
-        height="84"
-        rx="18"
+      {/* Top Right Chamfered Arch */}
+      <path
+        d="M 88 36 L 126 36 L 162 72 L 162 92"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="10"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        filter="url(#neonCyanGlowMark)"
+      />
+
+      {/* Inner Top-Left Circuit Notch */}
+      <path
+        d="M 72 62 L 62 62 L 62 88"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="8"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        opacity="0.9"
+      />
+
+      {/* Bottom Left Bracket */}
+      <path
+        d="M 40 112 L 40 164 L 68 164"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="10"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        filter="url(#neonCyanGlowMark)"
+      />
+
+      {/* Inner Bottom-Left Circuit Notch */}
+      <path
+        d="M 62 112 L 62 138 L 72 138"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="8"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        opacity="0.9"
+      />
+
+      {/* Bottom Right Chamfered Arch */}
+      <path
+        d="M 162 108 L 162 128 L 126 164 L 88 164"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="10"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+        filter="url(#neonCyanGlowMark)"
+      />
+
+      {/* Right Circuit Node Accent Lines */}
+      <path
+        d="M 126 62 L 140 76 L 140 90"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="6"
+        strokeLinecap="square"
+        opacity="0.75"
+      />
+      <path
+        d="M 140 110 L 140 124 L 126 138"
+        stroke="url(#cyanNeonMark)"
+        strokeWidth="6"
+        strokeLinecap="square"
+        opacity="0.75"
+      />
+
+      {/* --- Central Neon Purple Lightning Bolt (⚡) --- */}
+      <polygon
+        points="122,22 88,96 118,96 78,178 132,90 102,90"
+        fill="url(#purpleLightningMark)"
+        filter="url(#neonPurpleGlowMark)"
+      />
+
+      <polygon
+        points="122,22 88,96 118,96 78,178 132,90 102,90"
         fill="none"
-        stroke="rgba(34, 211, 238, 0.08)"
-        strokeWidth="1"
-        strokeDasharray="4 6"
-      />
-
-      {/* --- Stylized "D" Mark with Integrated "A" / Tech Chevron --- */}
-
-      {/* Left Vertical Pillar of the "D" */}
-      <rect
-        x="24"
-        y="24"
-        width="9"
-        height="52"
-        rx="4.5"
-        fill="url(#daStemGrad)"
-      />
-
-      {/* Top and Bottom Connecting Bridge Nodes */}
-      <circle cx="28.5" cy="28.5" r="2.5" fill="#FFFFFF" opacity="0.9" />
-      <circle cx="28.5" cy="71.5" r="2.5" fill="#38BDF8" opacity="0.9" />
-
-      {/* Futuristic Outer Arch of the "D" */}
-      <path
-        d="M 33 26 H 52 C 69 26 80 36 80 50 C 80 64 69 74 52 74 H 33"
-        stroke="url(#daNeonGrad)"
-        strokeWidth="8.5"
-        strokeLinecap="round"
+        stroke="url(#purpleGlowMark)"
+        strokeWidth="3.5"
         strokeLinejoin="round"
       />
-
-      {/* Dynamic Forward Chevron / Tech Delta (Represents 'A', Code '>', and Progress) */}
-      <path
-        d="M 44 38 L 57 50 L 44 62"
-        stroke="url(#daCoreGrad)"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {/* Center Intelligence Node (Pulse) */}
-      <circle cx="68" cy="50" r="3.2" fill="#00F5FF">
-        <animate
-          attributeName="opacity"
-          values="0.4;1;0.4"
-          dur="2.5s"
-          repeatCount="indefinite"
-        />
-      </circle>
     </svg>
   );
 };

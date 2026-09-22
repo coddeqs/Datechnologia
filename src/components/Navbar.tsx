@@ -55,16 +55,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
           onClick={() => handleNavClick('home')}
           className="flex items-center gap-3 text-left group focus:outline-none cursor-pointer"
         >
-          <div className="flex items-center justify-center transition-transform group-hover:scale-105">
-            <Logo size={40} />
+          <div className="flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
+            <Logo size={42} />
           </div>
-          <div className="flex flex-col">
-            <div className="font-extrabold text-xl tracking-tight text-white flex items-center font-['Space_Grotesk'] leading-none">
+          <div className="flex flex-col justify-center">
+            <div className="font-extrabold text-xl tracking-tight text-white flex items-center font-mono leading-tight">
               <span>da</span>
-              <span className="text-cyan-400">technologia</span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse ml-1.5"></span>
+              <span className="text-[#00f5ff]">technologia</span>
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00f5ff] animate-pulse ml-1.5"></span>
             </div>
-            <div className="text-[10px] font-mono text-slate-400 tracking-wider uppercase mt-1">
+            <div className="text-[10px] font-semibold text-slate-400 tracking-[0.22em] uppercase mt-0.5">
               Soluções em Tecnologia
             </div>
           </div>

@@ -1,7 +1,8 @@
-import React from 'react';
-import { Check, Layout, Smartphone, Cpu, Wrench, ArrowUpRight, Timer } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Layout, Smartphone, Cpu, Wrench, ArrowUpRight, Timer } from 'lucide-react';
 import { SERVICES } from '../data/content';
-import { BLOCK_LETTERS, SERVICE_TO_ESTIMATOR, whatsappLink } from '../lib';
+import { SERVICE_TO_ESTIMATOR, SERVICE_PINS, whatsappLink, DEFAULT_MESSAGE } from '../lib';
+import { ChipDiagram } from './ChipDiagram';
 
 const ICONS = { Layout, Smartphone, Cpu, Wrench };
 
@@ -9,83 +10,103 @@ interface ServicesProps {
   onEstimate: (estimatorId: string) => void;
 }
 
-export const Services: React.FC<ServicesProps> = ({ onEstimate }) => (
-  <section id="servicos" className="border-t-2 border-junta bg-concreto-claro/70 py-16 sm:py-24">
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid gap-4 lg:grid-cols-12">
-        <h2 className="text-4xl font-black leading-[1.02] tracking-[-0.025em] text-placa sm:text-5xl lg:col-span-5">
-          Quatro blocos, um endereço
-        </h2>
-        <p className="max-w-[60ch] text-lg leading-relaxed text-grafite-suave lg:col-span-7 lg:pt-2">
-          Encontre o bloco do seu problema. Cada um diz o que é feito, para quem serve e como começar.
+export const Services: React.FC<ServicesProps> = ({ onEstimate }) => {
+  const [active, setActive] = useState<string>(SERVICES[0].id);
+
+  // A pinagem lateral acompanha a folha que está no centro da tela
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id.replace('servico-', ''));
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    SERVICES.forEach((s) => {
+      const el = document.getElementById(`servico-${s.id}`);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section id="servicos" className="border-b border-cota py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 className="regua text-4xl font-extrabold tracking-[-0.035em] sm:text-5xl">Serviços</h2>
+        <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-texto-suave">
+          Quatro frentes de trabalho, do site ao sensor. Cada uma com o que entrega, para quem serve e como começar.
         </p>
-      </div>
 
-      <ol className="mt-12 divide-y-2 divide-junta border-y-2 border-junta">
-        {SERVICES.map((s, i) => {
-          const Icon = ICONS[s.iconName];
-          const estimatorId = SERVICE_TO_ESTIMATOR[s.id];
-          return (
-            <li key={s.id} id={`servico-${s.id}`} className="relative grid scroll-mt-24 gap-8 py-10 sm:py-14 lg:grid-cols-12">
-              {/* Placa do bloco */}
-              <div className="lg:col-span-5">
-                <div className="placa flex items-stretch gap-0 overflow-hidden">
-                  <div className="flex w-24 shrink-0 flex-col items-center justify-center border-r-2 border-white/15 py-5 sm:w-28">
-                    <span className="codigo text-5xl font-bold leading-none sm:text-6xl" aria-label={`Bloco ${BLOCK_LETTERS[i]}`}>
-                      <span className="text-2xl text-placa-suave sm:text-3xl">BL</span>{BLOCK_LETTERS[i]}
-                    </span>
-                  </div>
-                  <div className="flex flex-col justify-center gap-3 px-5 py-5 sm:px-6">
-                    <Icon className="h-6 w-6 text-ciano" aria-hidden />
-                    <h3 className="text-xl font-extrabold leading-tight sm:text-2xl">{s.title}</h3>
-                  </div>
-                </div>
-                <p className="mt-5 text-[15px] font-semibold leading-snug text-direcao-funda">{s.highlight}</p>
-              </div>
+        <div className="mt-14 grid gap-12 lg:grid-cols-12">
+          {/* Pinagem que acompanha o scroll */}
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-28">
+              <ChipDiagram pins={SERVICE_PINS} outHref={whatsappLink(DEFAULT_MESSAGE)} activeId={active} className="w-full" />
+            </div>
+          </div>
 
-              {/* Conteúdo */}
-              <div className="lg:col-span-7">
-                <p className="text-lg leading-relaxed text-grafite">{s.description}</p>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {s.features.map((f) => (
-                    <li key={f} className="flex gap-3 leading-snug text-grafite">
-                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-direcao" strokeWidth={3} aria-hidden />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Exemplos">
-                  {s.tags.map((t) => (
-                    <li key={t} className="rounded border-2 border-placa/20 px-2.5 py-1 text-sm font-semibold text-placa">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {estimatorId && (
-                    <button
-                      onClick={() => onEstimate(estimatorId)}
-                      className="inline-flex h-12 items-center gap-2 rounded-[10px] border-2 border-placa px-5 font-bold text-placa transition-colors duration-150 hover:bg-placa hover:text-placa-texto cursor-pointer"
+          <ol className="space-y-6 lg:col-span-7">
+            {SERVICES.map((s, i) => {
+              const Icon = ICONS[s.iconName];
+              const estimatorId = SERVICE_TO_ESTIMATOR[s.id];
+              const on = active === s.id;
+              return (
+                <li
+                  key={s.id}
+                  id={`servico-${s.id}`}
+                  className={`folha scroll-mt-24 p-6 transition-colors duration-300 sm:p-8 ${on ? 'border-cota-forte' : ''}`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-cota-forte text-sinal">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </div>
+                    <span className={`mono text-[13px] ${on ? 'text-sinal' : 'text-texto-fraco'}`}>PINO 0{i + 1}</span>
+                  </div>
+                  <h3 className="mt-5 text-2xl font-extrabold tracking-[-0.02em] sm:text-[1.75rem]">{s.title}</h3>
+                  <p className="mt-3 leading-relaxed text-texto-suave">{s.description}</p>
+
+                  {/* Especificação em tabela, como num datasheet */}
+                  <table className="mt-6 w-full border-collapse text-[15px]">
+                    <tbody>
+                      {s.features.map((f) => (
+                        <tr key={f} className="border-t border-cota">
+                          <td className="w-6 py-3 align-top text-sinal" aria-hidden>
+                            <span className="mono">+</span>
+                          </td>
+                          <td className="py-3 leading-snug">{f}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+
+                  <p className="mt-5 border-t border-cota pt-5 text-[15px] leading-snug text-texto-suave">
+                    <span className="mono mr-2 text-violeta">Aplicações:</span>
+                    {s.tags.join(' · ')}
+                  </p>
+                  <p className="mt-2 text-[15px] font-medium leading-snug text-texto">{s.highlight}</p>
+
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <a
+                      href={whatsappLink(`Olá! Tenho interesse em ${s.title}. Pode me ajudar?`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="botao-sinal h-11 px-5"
                     >
-                      <Timer className="h-5 w-5" aria-hidden />
-                      Estimar prazo
-                    </button>
-                  )}
-                  <a
-                    href={whatsappLink(`Olá! Tenho interesse em ${s.title}. Pode me ajudar?`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-direcao px-5 font-bold text-white transition-colors duration-150 hover:bg-direcao-funda"
-                  >
-                    Conversar sobre isto
-                    <ArrowUpRight className="h-5 w-5" aria-hidden />
-                  </a>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  </section>
-);
+                      Conversar sobre isto
+                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    </a>
+                    {estimatorId && (
+                      <button onClick={() => onEstimate(estimatorId)} className="botao-linha h-11 px-5 cursor-pointer">
+                        <Timer className="h-4 w-4" aria-hidden />
+                        Estimar prazo
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+};

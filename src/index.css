@@ -1,56 +1,55 @@
 @import "tailwindcss";
-@import "@fontsource/overpass/400.css";
-@import "@fontsource/overpass/600.css";
-@import "@fontsource/overpass/800.css";
-@import "@fontsource/overpass/900.css";
-@import "@fontsource/overpass-mono/500.css";
-@import "@fontsource/overpass-mono/700.css";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/800.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
 
-/* Endereço de Superquadra — concreto, placa esmaltada, placa verde de direção */
+/* Datasheet de componente — grafite, grade técnica, sinal ciano */
 @theme {
-  --font-sans: 'Overpass', system-ui, sans-serif;
-  --font-mono: 'Overpass Mono', ui-monospace, monospace;
+  --font-sans: 'Geist Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-  --color-concreto: #e6e4de;
-  --color-concreto-claro: #f1f0ec;
-  --color-concreto-escuro: #c9c6bd;
-  --color-junta: #b3afa4;
-  --color-grafite: #23262d;
-  --color-grafite-suave: #4a4d55;
+  --color-base: #0a0e14;
+  --color-folha: #0f141c;
+  --color-folha-alta: #151c27;
+  --color-cota: #1e2733;
+  --color-cota-forte: #2c3847;
+  --color-texto: #e6edf3;
+  --color-texto-suave: #93a1b3;
+  --color-texto-fraco: #8592a3;
 
-  --color-placa: #14213d;
-  --color-placa-funda: #0c1529;
-  --color-placa-texto: #f4f6fa;
-  --color-placa-suave: #b9c3d8;
+  --color-sinal: #00f5ff;
+  --color-sinal-fundo: #003b40;
+  --color-violeta: #a855f7;
+  --color-pino1: #ff6b1a;
 
-  --color-direcao: #0b6b3a;
-  --color-direcao-funda: #08552e;
-  --color-direcao-clara: #d7eadf;
-
-  --color-ciano: #00d8e6;
-  --color-violeta: #9333ea;
-
-  --ease-placa: cubic-bezier(0.2, 0, 0, 1);
+  --ease-sinal: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     font-family: var(--font-sans);
-    background: var(--color-concreto);
-    color: var(--color-grafite);
-    accent-color: var(--color-direcao);
-    caret-color: var(--color-direcao);
+    background: var(--color-base);
+    color: var(--color-texto);
+    color-scheme: dark;
+    accent-color: var(--color-sinal);
+    caret-color: var(--color-sinal);
   }
 
   body {
-    background-color: var(--color-concreto);
-    /* Forma de madeira do concreto aparente: tábuas horizontais muito sutis */
+    background-color: var(--color-base);
+    /* Grade técnica: módulo de 8px, linha mestra a cada 64px */
     background-image:
-      repeating-linear-gradient(180deg, transparent 0 63px, rgb(35 38 45 / 0.035) 63px 64px),
-      radial-gradient(rgb(35 38 45 / 0.05) 1px, transparent 1.2px);
-    background-size: 100% 64px, 7px 7px;
+      linear-gradient(rgb(30 39 51 / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(30 39 51 / 0.55) 1px, transparent 1px),
+      linear-gradient(rgb(30 39 51 / 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(30 39 51 / 0.22) 1px, transparent 1px);
+    background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+    background-position: -1px -1px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     /* Bloqueio de seleção e cópia (decisão do dono) */
@@ -65,97 +64,84 @@
   }
 
   ::selection {
-    background: var(--color-ciano);
-    color: var(--color-placa);
+    background: var(--color-sinal);
+    color: var(--color-base);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-direcao);
+    outline: 2px solid var(--color-sinal);
     outline-offset: 3px;
-    border-radius: 6px;
   }
 
-  ::-webkit-scrollbar { width: 12px; }
-  ::-webkit-scrollbar-track { background: var(--color-concreto-escuro); }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-placa);
-    border: 3px solid var(--color-concreto-escuro);
-    border-radius: 8px;
-  }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-direcao); }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-base); border-left: 1px solid var(--color-cota); }
+  ::-webkit-scrollbar-thumb { background: var(--color-cota-forte); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-sinal); }
 
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
 }
 
 @layer components {
-  /* Placa esmaltada: cantos arredondados, filete interno branco, leve relevo de chapa */
-  .placa {
-    position: relative;
-    background: var(--color-placa);
-    color: var(--color-placa-texto);
-    border-radius: 14px;
-    box-shadow:
-      inset 0 0 0 5px var(--color-placa),
-      inset 0 0 0 7px rgb(244 246 250 / 0.92),
-      0 1px 0 rgb(255 255 255 / 0.6),
-      0 14px 28px -12px rgb(12 21 41 / 0.45);
-  }
-
-  .placa-verde {
-    position: relative;
-    background: var(--color-direcao);
-    color: #fff;
-    border-radius: 14px;
-    box-shadow:
-      inset 0 0 0 5px var(--color-direcao),
-      inset 0 0 0 7px rgb(255 255 255 / 0.92),
-      0 14px 28px -12px rgb(8 85 46 / 0.5);
-  }
-
-  /* Lâmina-seta: placa com ponta de flecha recortada */
-  /* O filete branco acompanha a ponta: duas camadas recortadas por baixo do conteúdo */
-  .lamina {
-    --tip: 22px;
-    isolation: isolate;
-    border-radius: 12px 0 0 12px;
-    box-shadow: none;
-    filter: drop-shadow(0 12px 14px rgb(12 21 41 / 0.28));
-    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
-  }
-  .lamina::before,
-  .lamina::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 7px 0 0 7px;
-  }
-  .lamina::before {
-    inset: 5px;
-    background: rgb(244 246 250 / 0.92);
-    clip-path: polygon(0 0, calc(100% - var(--tip) + 2px) 0, 100% 50%, calc(100% - var(--tip) + 2px) 100%, 0 100%);
-  }
-  .lamina::after {
-    inset: 7px 8px 7px 7px;
-    background: inherit;
-    clip-path: polygon(0 0, calc(100% - var(--tip) + 3px) 0, 100% 50%, calc(100% - var(--tip) + 3px) 100%, 0 100%);
-  }
-
-  /* Parafuso de fixação da placa */
-  .parafuso {
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: radial-gradient(circle at 35% 35%, #e9edf3, #8e97a8 70%);
-    box-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
-  }
-
-  .codigo {
+  .mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
   }
+
+  /* Folha: superfície do datasheet com marcas de canto (cantoneiras de registro) */
+  .folha {
+    position: relative;
+    background: var(--color-folha);
+    border: 1px solid var(--color-cota);
+  }
+  .folha::before,
+  .folha::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    border-color: var(--color-sinal);
+    border-style: solid;
+  }
+  .folha::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .folha::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+  /* Régua de seção: título com linha de cota até a margem */
+  .regua {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .regua::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-cota-forte), transparent);
+  }
+
+  .botao-sinal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-sinal);
+    color: var(--color-base);
+    font-weight: 600;
+    transition: background-color 150ms var(--ease-sinal), transform 150ms var(--ease-sinal);
+  }
+  .botao-sinal:hover { background: #7ffaff; }
+  .botao-sinal:active { transform: translateY(1px); }
+
+  .botao-linha {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--color-cota-forte);
+    color: var(--color-texto);
+    font-weight: 500;
+    transition: border-color 150ms, color 150ms;
+  }
+  .botao-linha:hover { border-color: var(--color-sinal); color: var(--color-sinal); }
 }
 
 @media (prefers-reduced-motion: reduce) {

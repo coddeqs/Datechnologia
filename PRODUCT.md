@@ -29,6 +29,7 @@ Baseado em Brasília - DF, atende todo o Brasil. Contato por WhatsApp ((61) 9994
 - Nome sempre em minúsculas: "datechnologia".
 - Logo oficial em `public/` (logo.svg, logo-full.svg, logo-dark.svg e PNGs) continua sendo a marca.
 - Voz: português claro, sem jargão técnico, focado em benefício prático.
+- Estética fixada pelo dono (22/10/2026): pegada bem tecnológica, "bem tech mesmo". A primeira tentativa (placas de endereço de Brasília) foi rejeitada por não ser tech o bastante.
 
 ## Evidence on Hand
 Nenhuma prova ainda: sem portfólio, depoimentos, fotos da equipe, clientes ou números. Não fabricar nada disso.

@@ -12,78 +12,70 @@ const TOPICS = [
 ];
 
 export const ContactSection: React.FC = () => (
-  <section id="contato" className="border-t-2 border-junta bg-concreto-claro/70 py-16 sm:py-24">
-    <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-      <div className="lg:col-span-6">
-        <h2 className="text-4xl font-black leading-[1.02] tracking-[-0.025em] text-placa sm:text-5xl">
-          Chegou ao destino
-        </h2>
-        <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-grafite-suave">
-          Atendimento direto e sem burocracia. Conte sua ideia e receba uma orientação técnica personalizada no WhatsApp.
-        </p>
-
-        <a
-          href={whatsappLink(DEFAULT_MESSAGE)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="placa-verde lamina group mt-9 flex items-center gap-4 py-6 pl-7 pr-16 sm:py-7"
-        >
-          <WhatsAppIcon className="h-11 w-11 shrink-0" size={44} />
-          <span className="flex flex-col leading-tight">
-            <span className="text-2xl font-black sm:text-3xl">WhatsApp</span>
-            <span className="codigo mt-1 text-lg text-direcao-clara sm:text-xl">{PROFILE_INFO.phoneDisplay}</span>
-          </span>
-          <ArrowUpRight className="ml-auto h-8 w-8 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
-
-        <ul className="mt-8 flex flex-col gap-3 text-[17px] sm:flex-row sm:gap-8">
-          <li>
-            <a href={`mailto:${PROFILE_INFO.email}`} className="inline-flex items-center gap-2 font-semibold text-placa underline decoration-2 underline-offset-[5px] decoration-junta hover:decoration-placa">
-              <Mail className="h-5 w-5" aria-hidden />
-              {PROFILE_INFO.email}
-            </a>
-          </li>
-          <li>
-            <a href={PROFILE_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-placa underline decoration-2 underline-offset-[5px] decoration-junta hover:decoration-placa">
-              <Instagram className="h-5 w-5" aria-hidden />
-              {PROFILE_INFO.instagramHandle}
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div className="lg:col-span-6">
-        <h3 className="text-xl font-extrabold text-placa">Ou comece por um assunto</h3>
-        <ul className="mt-4 grid gap-2.5">
-          {TOPICS.map((t) => (
-            <li key={t.label}>
-              <a
-                href={whatsappLink(t.msg)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex min-h-14 items-center justify-between gap-3 rounded-[10px] border-2 border-junta bg-concreto px-4 py-3 font-semibold text-grafite transition-colors duration-150 hover:border-direcao hover:text-direcao-funda"
-              >
-                {t.label}
-                <ArrowRight className="h-5 w-5 shrink-0 text-direcao transition-transform duration-150 group-hover:translate-x-1" aria-hidden />
+  <section id="contato" className="py-20 sm:py-28">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="folha grid gap-12 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+        <div className="lg:col-span-6">
+          <h2 className="text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
+            Vamos tirar sua ideia <span className="text-sinal">do papel</span>
+          </h2>
+          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-texto-suave">
+            Atendimento direto e sem burocracia. Conte o que você precisa e receba uma orientação técnica no WhatsApp.
+          </p>
+          <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="botao-sinal mt-9 h-16 px-7 text-xl">
+            <WhatsAppIcon className="h-7 w-7" size={28} />
+            <span className="flex flex-col items-start leading-tight">
+              <span className="font-extrabold">Falar no WhatsApp</span>
+              <span className="mono text-sm font-normal">{PROFILE_INFO.phoneDisplay}</span>
+            </span>
+            <ArrowUpRight className="ml-2 h-6 w-6" aria-hidden />
+          </a>
+          <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-8">
+            <li>
+              <a href={`mailto:${PROFILE_INFO.email}`} className="inline-flex items-center gap-2 text-texto-suave transition-colors hover:text-sinal">
+                <Mail className="h-4 w-4" aria-hidden />
+                <span className="mono text-[15px]">{PROFILE_INFO.email}</span>
               </a>
             </li>
-          ))}
-        </ul>
+            <li>
+              <a href={PROFILE_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-texto-suave transition-colors hover:text-sinal">
+                <Instagram className="h-4 w-4" aria-hidden />
+                <span className="mono text-[15px]">{PROFILE_INFO.instagramHandle}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-        <dl className="mt-10 grid gap-5 border-t-2 border-junta pt-6 sm:grid-cols-3">
-          <div>
-            <dt className="font-extrabold text-placa">Sigilo</dt>
-            <dd className="mt-1 text-[15px] leading-snug text-grafite-suave">Confidencialidade sobre a sua ideia.</dd>
-          </div>
-          <div>
-            <dt className="font-extrabold text-placa">Agilidade</dt>
-            <dd className="mt-1 text-[15px] leading-snug text-grafite-suave">Retorno rápido em horário comercial.</dd>
-          </div>
-          <div>
-            <dt className="font-extrabold text-placa">Sem intermediários</dt>
-            <dd className="mt-1 text-[15px] leading-snug text-grafite-suave">Fale direto com o desenvolvedor.</dd>
-          </div>
-        </dl>
+        <div className="lg:col-span-6">
+          <h3 className="text-lg font-semibold">Ou comece por um assunto</h3>
+          <ul className="mt-3 border-t border-cota">
+            {TOPICS.map((t) => (
+              <li key={t.label}>
+                <a
+                  href={whatsappLink(t.msg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-14 items-center justify-between gap-3 border-b border-cota px-1 py-3 text-lg font-medium transition-colors duration-150 hover:text-sinal"
+                >
+                  {t.label}
+                  <ArrowRight className="h-5 w-5 shrink-0 text-texto-fraco transition-all duration-150 group-hover:translate-x-1 group-hover:text-sinal" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <dl className="mt-8 grid gap-5 sm:grid-cols-3">
+            {[
+              ['Sigilo', 'Confidencialidade sobre a sua ideia.'],
+              ['Agilidade', 'Retorno rápido em horário comercial.'],
+              ['Sem intermediários', 'Fale direto com o desenvolvedor.'],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-semibold">{k}</dt>
+                <dd className="mt-1 text-[15px] leading-snug text-texto-suave">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </div>
   </section>

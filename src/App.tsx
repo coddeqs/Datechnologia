@@ -25,7 +25,7 @@ export default function App() {
   // Scroll spy para marcar a seção ativa na navegação
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'sobre', 'servicos', 'prazo', 'contato'];
+      const sections = ['home', 'servicos', 'prazo', 'sobre', 'contato'];
       const scrollPosition = window.scrollY + 250;
 
       for (const sectionId of sections) {
@@ -93,7 +93,6 @@ export default function App() {
 
       <main>
         <Hero onNavigate={handleNavigate} delay={LOADING_MS / 1000 + 0.2} />
-        <About />
         <Services onEstimate={handleEstimate} />
         <Estimator
           serviceId={estimatorService}
@@ -101,6 +100,7 @@ export default function App() {
           features={estimatorFeatures}
           onFeaturesChange={setEstimatorFeatures}
         />
+        <About />
         <ContactSection />
       </main>
 

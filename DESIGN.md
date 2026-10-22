@@ -1,244 +1,222 @@
 ---
 name: datechnologia
-description: Software sob medida sinalizado como o endereçamento do Plano Piloto — concreto claro, placa esmaltada e placa verde de direção.
+description: Desenvolvimento de sites, aplicativos e sistemas sob medida, documentado como um datasheet de componente.
 colors:
-  concreto: "#e6e4de"
-  concreto-claro: "#f1f0ec"
-  concreto-escuro: "#c9c6bd"
-  junta: "#b3afa4"
-  grafite: "#23262d"
-  grafite-suave: "#4a4d55"
-  placa: "#14213d"
-  placa-funda: "#0c1529"
-  placa-texto: "#f4f6fa"
-  placa-suave: "#b9c3d8"
-  direcao: "#0b6b3a"
-  direcao-funda: "#08552e"
-  direcao-clara: "#d7eadf"
-  ciano: "#00d8e6"
-  violeta: "#9333ea"
+  sinal: "#00f5ff"
+  sinal-claro: "#7ffaff"
+  sinal-fundo: "#003b40"
+  violeta: "#a855f7"
+  pino1: "#ff6b1a"
+  base: "#0a0e14"
+  folha: "#0f141c"
+  folha-alta: "#151c27"
+  cota: "#1e2733"
+  cota-forte: "#2c3847"
+  texto: "#e6edf3"
+  texto-suave: "#93a1b3"
+  texto-fraco: "#8592a3"
 typography:
   display:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 6vw, 4.75rem)"
-    fontWeight: 900
-    lineHeight: 0.95
-    letterSpacing: "-0.03em"
-  headline:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 900
-    lineHeight: 1.02
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "1.25rem"
+    fontFamily: "Geist Sans, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 6vw, 4.5rem)"
     fontWeight: 800
-    lineHeight: 1.25
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Geist Sans, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  title:
+    fontFamily: "Geist Sans, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   body:
-    fontFamily: "Overpass, system-ui, sans-serif"
+    fontFamily: "Geist Sans, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Overpass, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 600
-    lineHeight: 1.375
-  code:
-    fontFamily: "Overpass Mono, ui-monospace, monospace"
-    fontWeight: 700
-    letterSpacing: "0.04em"
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.4
+    fontFeature: "tnum"
+  numeral:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "6rem"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.04em"
     fontFeature: "tnum"
 rounded:
-  sm: "6px"
-  md: "10px"
-  placa: "14px"
-  lamina: "12px 0 0 12px"
+  none: "0px"
 spacing:
-  gutter-mobile: "16px"
-  gutter-tablet: "24px"
-  gutter-desktop: "32px"
-  stack-placas: "10px"
-  section-y: "64px"
-  section-y-lg: "96px"
+  modulo: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+  secao: "112px"
 components:
-  placa:
-    backgroundColor: "{colors.placa}"
-    textColor: "{colors.placa-texto}"
-    rounded: "{rounded.placa}"
-  placa-verde:
-    backgroundColor: "{colors.direcao}"
-    textColor: "#ffffff"
-    rounded: "{rounded.placa}"
-  button-whatsapp:
-    backgroundColor: "{colors.direcao}"
-    textColor: "#ffffff"
-    rounded: "{rounded.md}"
-    height: "44px"
-    padding: "0 16px"
-  button-whatsapp-hover:
-    backgroundColor: "{colors.direcao-funda}"
-  opcao:
-    backgroundColor: "{colors.concreto-claro}"
-    textColor: "{colors.grafite}"
-    rounded: "{rounded.md}"
-    padding: "12px 16px"
+  botao-sinal:
+    backgroundColor: "{colors.sinal}"
+    textColor: "{colors.base}"
+    rounded: "{rounded.none}"
+    padding: "0 24px"
     height: "56px"
-  opcao-ativa:
-    backgroundColor: "{colors.placa}"
-    textColor: "{colors.placa-texto}"
-  nav-link:
-    textColor: "{colors.grafite-suave}"
-    rounded: "{rounded.sm}"
-    padding: "8px 12px"
+  botao-sinal-hover:
+    backgroundColor: "{colors.sinal-claro}"
+  botao-linha:
+    backgroundColor: "transparent"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.none}"
+    padding: "0 24px"
+    height: "56px"
+  botao-linha-hover:
+    textColor: "{colors.sinal}"
+  folha:
+    backgroundColor: "{colors.folha}"
+    rounded: "{rounded.none}"
+    padding: "32px"
+  rotulo-pino:
+    backgroundColor: "{colors.base}"
+    textColor: "{colors.texto-fraco}"
     typography: "{typography.label}"
+    rounded: "{rounded.none}"
+  rotulo-pino-ativo:
+    backgroundColor: "{colors.sinal-fundo}"
+    textColor: "{colors.sinal}"
+  nav-link:
+    textColor: "{colors.texto-suave}"
+    height: "64px"
+    padding: "0 16px"
   nav-link-ativo:
-    backgroundColor: "{colors.placa}"
-    textColor: "{colors.placa-texto}"
-  codigo-bloco:
-    backgroundColor: "{colors.placa-texto}"
-    textColor: "{colors.placa}"
-    rounded: "{rounded.sm}"
-    size: "36px"
-    typography: "{typography.code}"
+    textColor: "{colors.texto}"
 ---
 
 # Design System: datechnologia
 
 ## Overview
 
-**Creative North Star: "Endereço de Superquadra"**
+**Creative North Star: "Datasheet de Componente"**
 
-O site é sinalizado como o Plano Piloto de Brasília: cada serviço tem placa, bloco e seta, e ninguém se perde. O chão é concreto aparente claro, com a marca sutil das tábuas da forma de madeira (linhas horizontais a cada 64px e um grão pontilhado de 7px). Sobre esse chão estão fixadas placas esmaltadas azul-marinho, de cantos arredondados e filete branco interno, presas por parafusos e penduradas num poste metálico.
+A datechnologia se apresenta como um componente de engenharia documentado: um chip com pinagem, parâmetros e curva característica. A página é uma folha técnica sobre fundo grafite, riscada por uma grade fina de 8px com linha mestra a cada 64px. Cada serviço é um pino; o estimador é a tabela de parâmetros; o WhatsApp é o pino de saída. A leitura é a de quem consulta uma ficha: título grande, especificação em tabela, números em mono.
 
-A densidade é de sinalização viária: poucas palavras, letra pesada, contraste alto e uma seta em cada caminho. A placa verde de direção é reservada para a ação — o WhatsApp — e é o único verde do sistema. O ciano e o violeta do logo vivem apenas dentro das placas, como tinta refletiva.
+O sinal é traço fino e ponto aceso, nunca brilho difuso. O ciano marca o que está ativo ou o que conduz à ação; o violeta, herdado do raio do logo, é o segundo sinal e aparece em rótulos de aplicação; o laranja existe apenas como a marca do pino 1 no corpo do chip. Tudo é retilíneo, de canto vivo, construído no módulo de 8px. A densidade é a de um documento técnico legível por leigos: generosa nas margens, precisa nos detalhes.
 
-O movimento é o de uma chapa rígida sendo encaixada no poste: as lâminas deslizam da esquerda uma única vez, sem quique. O resto do sistema é estático.
+A recusa explícita é o template tech escuro com partículas, vidro, gradientes luminosos e cards idênticos. O mundo anterior ("Endereço de Superquadra", concreto e placas esmaltadas) foi descartado e não vale como referência.
 
 **Key Characteristics:**
-- Chão de concreto claro com textura de forma de madeira, nunca fundo escuro.
-- Placa esmaltada marinho com filete branco interno como único contêiner de destaque.
-- Lâmina-seta (placa com ponta de flecha recortada) para todo caminho de navegação.
-- Verde de direção exclusivo para contato/WhatsApp.
-- Overpass, a letra de rodovia, em pesos altos; Overpass Mono para códigos de bloco, números e telefone.
+- Fundo grafite com grade técnica de 8px/64px em todo o corpo.
+- Canto vivo em tudo (0px); bordas de 1px em tons de cota.
+- Cantoneiras de registro ciano nos cantos opostos de cada folha.
+- Geist Sans para texto, Geist Mono com algarismos tabulares para pinos, códigos e números.
+- O chip SVG com trilhas e pulso de sinal é a assinatura recorrente (hero, serviços, carregamento).
 
 ## Colors
 
-Um chão mineral neutro, um marinho de chapa esmaltada e um verde de direção raro.
+Um grafite quase preto, frio, com um único sinal ciano saturado e dois acentos de uso medido.
 
 ### Primary
-- **Marinho de Placa** (placa): fundo de toda placa, títulos de seção sobre concreto, item ativo da navegação, opção selecionada do estimador e cor do `theme-color`.
-- **Marinho Fundo** (placa-funda): hover das lâminas-seta e base das sombras projetadas.
-- **Branco Esmalte** (placa-texto): texto sobre placa, filete interno e fundo das plaquinhas de código de bloco.
-- **Azul Lavado** (placa-suave): texto secundário dentro das placas (o lema, o prefixo "BL").
+- **Ciano de Sinal** (#00f5ff): sinal ativo. Botão de ação principal (WhatsApp), trilha ativa do chip, pulso de sinal, sublinhado do link de navegação atual, cantoneiras de folha, foco, seleção de texto, numerais do estimador.
+- **Ciano Aceso** (#7ffaff): só o hover do botão de sinal.
+- **Ciano Fundo** (#003b40): preenchimento do rótulo de pino ativo e texto miúdo sobre o botão de saída.
 
 ### Secondary
-- **Verde de Direção** (direcao): placa verde do WhatsApp, botão de contato da barra, anel de foco, `accent-color` e cursor de texto.
-- **Verde Fundo** (direcao-funda): hover dos botões verdes e texto de destaque ("highlight") de cada serviço.
-- **Verde Lavado** (direcao-clara): o número de telefone dentro da placa verde.
+- **Violeta do Raio** (#a855f7): segundo sinal, vindo do logo. Rótulos mono de "Aplicações" nas folhas de serviço. Nunca em superfície grande.
 
 ### Tertiary
-- **Ciano Refletivo** (ciano): setas, ícones e a frase rotativa dentro das placas; fundo da seleção de texto.
-- **Violeta do Logo** (violeta): reservado à marca; aparece só no logotipo.
+- **Laranja Pino 1** (#ff6b1a): exclusivamente o ponto de orientação do pino 1 no corpo do chip.
 
 ### Neutral
-- **Concreto** (concreto): chão da página e fundo das opções de contato.
-- **Concreto Claro** (concreto-claro): faixas alternadas de seção (a 70% de opacidade), barra de navegação e opções do estimador.
-- **Concreto Escuro** (concreto-escuro): trilho da barra de rolagem e hover dos links de navegação.
-- **Junta** (junta): todas as bordas de 2px, divisórias entre blocos e sublinhado dos links de texto.
-- **Grafite** (grafite): texto corrido.
-- **Grafite Suave** (grafite-suave): parágrafos de apoio e links de navegação inativos.
+- **Grafite Base** (#0a0e14): fundo da página, cor do texto sobre ciano.
+- **Folha** (#0f141c): superfície de folhas (serviços, resultado do estimador) e corpo do chip.
+- **Folha Alta** (#151c27): superfície elevada um tom acima da folha.
+- **Cota** (#1e2733): linhas da grade, divisórias de tabela, bordas de seção.
+- **Cota Forte** (#2c3847): bordas de botão de linha, trilhas inativas, pernas do encapsulamento, barra de rolagem.
+- **Texto** (#e6edf3): títulos e texto principal.
+- **Texto Suave** (#93a1b3): parágrafos secundários e legendas.
+- **Texto Fraco** (#8592a3): rótulos de pino inativos e metadados mono.
 
 ### Named Rules
-**The Placa Verde Rule.** Verde de direção só aparece onde há contato. Se não leva ao WhatsApp, a e-mail ou ao foco do teclado, não é verde.
+**The Sinal Único Rule.** O ciano significa "ativo" ou "ação". Se algo está em ciano e não está ativo nem leva a uma ação, está errado.
 
-**The Tinta Refletiva Rule.** Ciano e violeta só existem dentro de uma placa marinho. Sobre concreto eles não têm contraste nem sentido.
+**The Pino 1 Rule.** O laranja aparece uma vez por chip, como marca de orientação. Não é cor de destaque, botão ou texto.
 
 ## Typography
 
-**Display Font:** Overpass (com system-ui, sans-serif)
-**Label/Mono Font:** Overpass Mono (com ui-monospace, monospace)
+**Display Font:** Geist Sans (com system-ui)
+**Body Font:** Geist Sans (com system-ui)
+**Label/Mono Font:** Geist Mono (com ui-monospace), sempre com algarismos tabulares
 
-**Character:** Overpass descende da Highway Gothic das placas de rodovia; usada em 800–900 ela fala alto e curto. A Mono, com algarismos tabulares, é a voz dos endereços: letras de bloco, prazos em dias e o telefone.
+**Character:** Uma grotesca técnica em peso extrabold e tracking negativo para os títulos, contra uma mono neutra que carrega tudo o que é código, pino ou medida.
 
 ### Hierarchy
-- **Display** (900, 2.6rem → 4.75rem, 0.95, -0.03em): só o título do hero, dentro da placa gigante, limitado a 15ch.
-- **Headline** (900, 2.25rem → 3rem, 1.02, -0.025em): títulos de seção em marinho sobre concreto.
-- **Title** (800, 1.25rem–1.5rem): títulos de placa de serviço, legendas do estimador, subtítulos.
-- **Body** (400, 1.125rem, 1.625): parágrafos, limitados a 48–60ch.
-- **Label** (600, 15px–17px): links de navegação, textos de lâmina, opções e notas curtas.
-- **Código** (Mono 500–700, +0.04em, tabular): letras de bloco A–D, "BL", números e telefone.
+- **Display** (800, 2.75rem → 4.5rem, 0.98, -0.04em): o título do hero, único por página.
+- **Headline** (800, 2.25rem → 3rem, -0.035em): títulos de seção, sempre com régua de cota correndo até a margem.
+- **Title** (800, 1.5rem → 1.75rem, -0.02em): nome do serviço dentro da folha.
+- **Body** (400, 1.125rem, 1.625): parágrafos, limitados a 52–60ch; texto de tabela em 15px.
+- **Label** (Geist Mono 400, 13px): "PINO 01", disponibilidade, telefone, legendas de parâmetro. Em caixa alta quando é código de pino.
+- **Numeral** (Geist Mono 500, 4.5rem → 6rem, -0.04em): o prazo estimado, em ciano.
 
 ### Named Rules
-**The Letra de Rodovia Rule.** Títulos são sempre 800 ou 900 com tracking negativo; nunca título fino.
-
-**The Endereço Rule.** Todo código, letra de bloco, número de prazo ou telefone vai em Overpass Mono tabular.
+**The Mono Mede Rule.** Número, código, pino e unidade vão em Geist Mono tabular. Frase vai em Geist Sans. Nunca o contrário.
 
 ## Layout
 
-Contêiner central de no máximo 1280px (max-w-7xl) com gutters de 16px, 24px a partir de 640px e 32px a partir de 1024px. Em telas largas a página se organiza numa grade de 12 colunas: o hero dá 8 colunas ao poste de placas; seções de conteúdo abrem com título em 5 colunas e texto de apoio em 7. Abaixo de 1024px tudo empilha em uma coluna e as lâminas do hero passam de duas colunas para uma abaixo de 640px.
+Contêiner de até 1280px (max-w-7xl) com gutter de 16px no celular, 24px no tablet e 32px no desktop. Grade de 12 colunas no desktop: o hero divide 6/6 (texto à esquerda, chip à direita); serviços e estimador dividem 5/7 ou 7/5, com a coluna menor fixa (sticky) enquanto a outra rola. Seções separadas por uma borda de cota de 1px e respiro vertical de 80px (celular) a 112px (desktop). Todo espaçamento cai no módulo de 8px (com meios-módulos de 4px em ajustes finos). No celular o diagrama do chip dá lugar a uma grade 2×2 de rótulos de pino.
 
-As seções são separadas por uma junta de 2px no topo e espaçamento vertical de 64px (96px a partir de 640px), alternando o fundo entre concreto e concreto claro. As placas empilhadas no poste ficam a 10–12px umas das outras. A rolagem compensa a barra fixa de 64px com `scroll-padding-top` de 5.5rem.
+**The Módulo Rule.** Medidas em múltiplos de 8px; a grade do fundo é o gabarito visível dessa regra.
 
 ## Elevation & Depth
 
-Sistema híbrido: o chão é plano e as placas são objetos físicos fixados sobre ele. A profundidade vem de três camadas na própria chapa (cor da borda, filete branco interno e uma sombra projetada difusa), não de cartões flutuando.
+Sistema plano. Não há sombras. A profundidade vem de tom (base → folha → folha alta), de bordas de cota de 1px e das cantoneiras de registro. A única translucidez é a barra de navegação fixa (base a 90%).
 
-### Shadow Vocabulary
-- **Placa** (`box-shadow: inset 0 0 0 5px #14213d, inset 0 0 0 7px rgb(244 246 250 / 0.92), 0 1px 0 rgb(255 255 255 / 0.6), 0 14px 28px -12px rgb(12 21 41 / 0.45)`): toda placa marinho; desenha o filete e assenta a chapa no concreto.
-- **Placa Verde** (`box-shadow: inset 0 0 0 5px #0b6b3a, inset 0 0 0 7px rgb(255 255 255 / 0.92), 0 14px 28px -12px rgb(8 85 46 / 0.5)`): a placa de ação.
-- **Lâmina** (`filter: drop-shadow(0 12px 14px rgb(12 21 41 / 0.28))`): substitui o box-shadow quando a placa é recortada em seta, para a sombra seguir a ponta.
-- **Parafuso** (`box-shadow: 0 1px 1px rgb(0 0 0 / 0.35)`): os parafusos de 9px nos cantos da placa.
-
-### Named Rules
-**The Chapa Fixada Rule.** Só placas têm sombra. Opções, links e campos sobre concreto são planos, definidos por borda de junta de 2px.
+**The Sem Brilho Rule.** Nenhum glow, nenhuma sombra difusa, nenhum vidro decorativo. Sinal é traço e ponto.
 
 ## Shapes
 
-Cantos de chapa estampada: placas com 14px de raio; lâminas-seta com 12px à esquerda e uma ponta de flecha recortada (22px) à direita, cujo filete branco acompanha a ponta; controles e opções com 10px; plaquinhas de código e links de navegação com 6px. Bordas sempre de 2px na cor junta. O poste é uma barra metálica vertical de 12px com gradiente de aço.
+Canto vivo (0px) em botões, folhas, rótulos, ícones encaixados e no próprio chip. Bordas de 1px; trilhas de 1.5px inativas e 2px ativas, com degraus a 45°. A folha leva duas cantoneiras ciano de 12px em L, no canto superior esquerdo e no inferior direito. Títulos de seção terminam numa régua de 1px que se esvai até a margem. Marcadores são quadrados (2px a 8px), nunca círculos, exceto o pulso de sinal e a marca do pino 1.
 
 ## Components
 
-### Placa (sinal marinho)
-Chapa esmaltada: fundo marinho, texto branco esmalte, raio de 14px, filete branco interno de 2px a 5px da borda. Usada no hero, no cabeçalho de cada serviço (com a coluna "BL A" separada por divisória branca a 15%) e no logo da barra.
-
-### Lâmina-seta
-Placa com ponta de flecha recortada, altura mínima de 64px, plaquinha de código à esquerda, texto em label 17px e seta ciano à direita. Hover: fundo vai a marinho fundo e a seta avança 4px em 150ms. Variante verde para o WhatsApp, com ícone, "WhatsApp" em 900 e telefone em Mono verde lavado.
-
 ### Buttons
-- **Shape:** cantos de controle (10px).
-- **Primary (WhatsApp):** verde de direção, texto branco em 700, 44px de altura, 16px de padding lateral, ícone de 20px.
-- **Hover / Focus:** verde fundo em 150ms; foco com contorno verde de 3px a 3px de distância.
-- **Ícone (menu móvel):** 44×44px, borda marinho de 2px, transparente.
+- **Shape:** canto vivo (0px), altura de 40px (nav), 44px (folhas) ou 56px (hero e estimador).
+- **Primary (botão de sinal):** fundo ciano, texto grafite, peso 600, ícone à esquerda com 10px de intervalo.
+- **Hover / Focus:** hover clareia para o ciano aceso em 150ms; active desce 1px; foco é contorno ciano de 2px com 3px de afastamento.
+- **Secondary (botão de linha):** transparente, borda de 1px cota forte, texto claro peso 500; no hover borda e texto viram ciano.
 
-### Opções (estimador e assuntos de contato)
-- **Style:** concreto claro (ou concreto, no contato), borda de junta de 2px, raio de 10px, altura mínima de 56px, padding 12px 16px.
-- **State:** selecionada vira placa marinho com ícone ciano; hover leva a borda a marinho a 50% (ou verde, nas opções de contato que abrem o WhatsApp).
+### Cards / Containers (Folha)
+- **Corner Style:** 0px, com cantoneiras ciano de 12px em cantos opostos.
+- **Background:** folha (#0f141c), borda de 1px cota; a folha ativa no scroll passa a cota forte.
+- **Shadow Strategy:** nenhuma (ver Elevation & Depth).
+- **Internal Padding:** 24px no celular, 32px no desktop.
+- **Conteúdo:** especificação em tabela com divisórias de cota e marcador "+" mono ciano.
 
 ### Navigation
-Barra fixa de 64px em concreto claro a 95% com junta inferior de 2px. Links em label 15px, grafite suave; o ativo recebe `aria-current="location"` e vira uma pequena placa marinho (raio de 6px). No celular, um menu em lista com divisórias de junta termina num botão verde de 48px de largura total.
+Barra fixa de 64px, base a 90% com borda inferior de cota. Logo mais "da" + "technologia" em mono, com a segunda parte em ciano. Links em 15px peso 500, texto suave; o ativo fica claro e ganha um sublinhado ciano de 2px que se expande da esquerda para a direita (200ms). No celular, menu em lista com divisórias de cota e botão de sinal na largura toda.
 
-### Links de texto
-Marinho em 600 com sublinhado de 2px em junta, deslocado 5px; o sublinhado escurece para marinho no hover.
-
-### Tela de carregamento
-Mantida por decisão do dono e redesenhada no mesmo mundo: a mesma encenação das lâminas sendo encaixadas no poste.
+### Diagrama do Chip (assinatura)
+SVG de 560×440 no módulo de 8px: corpo de 176px com hachura a 45°, oito pernas por lado, ponto laranja do pino 1, logo no centro e a legenda mono "DTX · BSB/DF". Quatro trilhas levam a rótulos de pino (152×40, "PINO 0N" em mono mais o nome do serviço); a trilha de saída desce até o rótulo ciano sólido "SAÍDA / WhatsApp →". Na carga as trilhas se desenham (600ms, escalonadas em 80ms, curva de sinal); depois, um ponto ciano percorre cada trilha em laço. Hover ou foco num pino acende sua trilha e escurece os pulsos das outras. Em Serviços, o mesmo chip fica fixo ao lado e acende o pino da folha que está no centro da tela. Com movimento reduzido, não há desenho nem pulso.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** colocar toda mensagem de destaque dentro de uma placa marinho com filete (raio de 14px).
-- **Do** usar a lâmina-seta para todo caminho que leva a outro bloco ou ao contato.
-- **Do** reservar o verde de direção (#0b6b3a) para contato e foco.
-- **Do** escrever códigos, letras de bloco, prazos e telefone em Overpass Mono tabular.
-- **Do** separar seções com junta de 2px e alternância concreto / concreto claro.
-- **Do** animar só o encaixe das placas: deslize de 36px da esquerda, 450ms, `cubic-bezier(0.2, 0, 0, 1)`, escalonado em 70ms, uma vez, e nada sob `prefers-reduced-motion`.
+- **Do** usar o ciano (#00f5ff) só para estado ativo e para a ação principal, com texto grafite (#0a0e14) sobre ele.
+- **Do** manter canto vivo (0px) e bordas de 1px em cota (#1e2733) ou cota forte (#2c3847).
+- **Do** pôr números, pinos e códigos em Geist Mono com algarismos tabulares.
+- **Do** construir medidas no módulo de 8px e deixar a grade do fundo à vista.
+- **Do** apresentar especificação como tabela com divisórias, como num datasheet.
+- **Do** respeitar prefers-reduced-motion: sem desenho de trilha, sem pulso, transições a 0.01ms.
 
 ### Don't:
-- **Don't** usar fundo escuro de página, partículas ou o hero tech genérico; o chão é concreto claro.
-- **Don't** montar grades de cartões iguais; serviços são blocos endereçados em lista.
-- **Don't** usar ciano ou violeta fora de uma placa marinho.
-- **Don't** dar sombra a elementos que não sejam placas.
-- **Don't** usar quique ou mola nas placas: chapa de metal é rígida.
-- **Don't** escrever o nome da marca com maiúscula: sempre "datechnologia".
+- **Don't** usar brilho difuso, sombras, glow ou vidro decorativo; sinal é traço fino e ponto aceso.
+- **Don't** usar partículas, gradientes luminosos ou fileiras de cards idênticos do template tech escuro.
+- **Don't** arredondar cantos.
+- **Don't** usar o laranja (#ff6b1a) fora da marca de pino 1.
+- **Don't** usar o violeta (#a855f7) em superfícies ou botões; ele é rótulo, não preenchimento.
+- **Don't** retomar concreto, placas esmaltadas ou qualquer elemento do mundo "Endereço de Superquadra".

@@ -1,145 +1,111 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { PROFILE_INFO, SERVICES, TYPEWRITER_PHRASES } from '../data/content';
-import { Wordmark } from './Wordmark';
+import { ArrowRight } from 'lucide-react';
+import { PROFILE_INFO, TYPEWRITER_PHRASES } from '../data/content';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { whatsappLink, DEFAULT_MESSAGE, BLOCK_LETTERS } from '../lib';
+import { ChipDiagram } from './ChipDiagram';
+import { whatsappLink, DEFAULT_MESSAGE, SERVICE_PINS } from '../lib';
 
-const SHORT_TITLES: Record<string, string> = {
-  'web-pc': 'Sites e sistemas web',
-  mobile: 'Aplicativos Android e iPhone',
-  'iot-hardware': 'Automação e IoT',
-  'eng-refactor': 'Manutenção e correções',
-};
-
-const EASE = [0.2, 0, 0, 1] as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 interface HeroProps {
   onNavigate: (id: string) => void;
-  /** atraso para a encenação começar depois da tela de carregamento */
   delay?: number;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onNavigate, delay = 0 }) => {
   const reduce = useReducedMotion();
   const [phrase, setPhrase] = useState(0);
+  const [hover, setHover] = useState<string | null>(null);
 
   useEffect(() => {
-    const t = setInterval(() => setPhrase((p) => (p + 1) % TYPEWRITER_PHRASES.length), 2800);
+    const t = setInterval(() => setPhrase((p) => (p + 1) % TYPEWRITER_PHRASES.length), 2600);
     return () => clearInterval(t);
   }, []);
 
-  // As placas são encaixadas no poste uma vez: deslizam da esquerda, sem quique (chapa de metal é rígida)
-  const blade = (i: number) =>
+  const rise = (i: number) =>
     reduce
       ? {}
       : {
-          initial: { x: -36, opacity: 0 },
-          animate: { x: 0, opacity: 1 },
-          transition: { duration: 0.45, ease: EASE, delay: delay + 0.12 + i * 0.07 },
+          initial: { y: 18, opacity: 0 },
+          animate: { y: 0, opacity: 1 },
+          transition: { duration: 0.6, ease: EASE, delay: delay + i * 0.08 },
         };
 
   return (
-    <section id="home" className="relative overflow-hidden pt-8 pb-16 sm:pt-12 lg:pb-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* O poste com as placas */}
-        <div className="relative lg:col-span-8">
-          <div
-            aria-hidden
-            className="absolute left-5 top-0 -bottom-16 w-3 rounded-t-sm bg-gradient-to-r from-[#8d929c] via-[#d5d8de] to-[#7d828c] sm:left-7 lg:-bottom-24"
-          />
+    <section id="home" className="relative border-b border-cota">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-24 lg:pt-20">
+        <div className="lg:col-span-6">
+          <motion.h1
+            {...rise(1)}
+            className="text-[2.75rem] font-extrabold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-[4.5rem]"
+          >
+            Sites, aplicativos e sistemas <span className="text-sinal">sob medida</span>
+          </motion.h1>
 
-          <div className="relative space-y-3 pl-0">
-            <motion.div {...blade(0)} className="placa px-6 pb-7 pt-6 sm:px-10 sm:pb-10 sm:pt-9">
-              <div className="flex items-center justify-between gap-4">
-                <Wordmark markSize={52} className="text-2xl sm:text-3xl" />
-                <span className="hidden gap-2 sm:flex" aria-hidden>
-                  <span className="parafuso" />
-                  <span className="parafuso" />
-                </span>
-              </div>
+          <motion.p {...rise(2)} className="mt-6 flex h-8 items-center gap-3 overflow-hidden text-xl font-semibold" aria-live="polite">
+            <span className="h-2 w-2 shrink-0 bg-sinal" aria-hidden />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={phrase}
+                initial={reduce ? false : { y: 12, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={reduce ? undefined : { y: -12, opacity: 0 }}
+                transition={{ duration: 0.25, ease: EASE }}
+                className="truncate"
+              >
+                {TYPEWRITER_PHRASES[phrase]}
+              </motion.span>
+            </AnimatePresence>
+          </motion.p>
 
-              <h1 className="mt-7 max-w-[15ch] text-[2.6rem] font-black leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-[4.75rem]">
-                Sites, aplicativos e sistemas sob medida
-              </h1>
+          <motion.p {...rise(3)} className="mt-6 max-w-[52ch] text-lg leading-relaxed text-texto-suave">
+            {PROFILE_INFO.motto}
+          </motion.p>
 
-              <p className="mt-5 flex h-9 items-center overflow-hidden text-xl font-extrabold text-ciano sm:text-2xl" aria-live="polite">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={phrase}
-                    initial={reduce ? false : { y: 16, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={reduce ? undefined : { y: -16, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: EASE }}
-                    className="truncate"
-                  >
-                    → {TYPEWRITER_PHRASES[phrase]}
-                  </motion.span>
-                </AnimatePresence>
-              </p>
+          <motion.div {...rise(4)} className="mt-9 flex flex-wrap gap-3">
+            <a href={whatsappLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener noreferrer" className="botao-sinal h-14 px-6 text-lg">
+              <WhatsAppIcon className="h-6 w-6" size={24} />
+              Falar no WhatsApp
+            </a>
+            <button onClick={() => onNavigate('prazo')} className="botao-linha h-14 px-6 text-lg cursor-pointer">
+              Estimar prazo
+              <ArrowRight className="h-5 w-5" aria-hidden />
+            </button>
+          </motion.div>
 
-              <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-placa-suave">{PROFILE_INFO.motto}</p>
-            </motion.div>
-
-            <nav aria-label="Serviços" className="grid gap-2.5 sm:grid-cols-2">
-              {SERVICES.map((s, i) => (
-                <motion.a
-                  key={s.id}
-                  {...blade(i + 1)}
-                  href={`#servico-${s.id}`}
-                  onClick={(e) => { e.preventDefault(); onNavigate(`servico-${s.id}`); }}
-                  className="placa lamina group flex min-h-16 items-center gap-3.5 py-3 pl-5 pr-10 transition-colors duration-150 hover:bg-placa-funda"
-                >
-                  <span className="codigo flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-placa-texto text-lg font-bold text-placa">
-                    {BLOCK_LETTERS[i]}
-                  </span>
-                  <span className="text-[17px] font-semibold leading-tight">{SHORT_TITLES[s.id]}</span>
-                  <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-ciano transition-transform duration-150 group-hover:translate-x-1" />
-                </motion.a>
-              ))}
-            </nav>
-
-            <motion.a
-              {...blade(5)}
-              href={whatsappLink(DEFAULT_MESSAGE)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="placa-verde lamina group flex items-center gap-4 py-5 pl-6 pr-14 sm:py-6 sm:pl-8"
-            >
-              <WhatsAppIcon className="h-9 w-9 shrink-0" size={36} />
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="text-xl font-black sm:text-2xl">Falar direto com quem desenvolve</span>
-                <span className="codigo mt-1 whitespace-nowrap text-[15px] text-direcao-clara sm:text-lg"><span className="hidden sm:inline">WhatsApp </span>{PROFILE_INFO.phoneDisplay}</span>
-              </span>
-              <ArrowUpRight className="ml-auto h-7 w-7 shrink-0 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </motion.a>
-          </div>
+          <motion.p {...rise(5)} className="mono mt-6 text-[13px] text-texto-fraco">
+            <span className="block text-sinal">{PROFILE_INFO.availability}</span>
+            <span className="whitespace-nowrap">{PROFILE_INFO.phoneDisplay}</span> · {PROFILE_INFO.location}
+          </motion.p>
         </div>
 
-        {/* Coluna de apoio */}
-        <motion.aside
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE, delay: delay + 0.6 }}
-          className="flex flex-col justify-end gap-6 lg:col-span-4 lg:pb-2"
+        <motion.div
+          className="lg:col-span-6"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay }}
         >
-          <div className="placa self-start px-5 py-4">
-            <p className="text-sm font-semibold text-placa-suave">Você está aqui</p>
-            <p className="mt-1 text-lg font-extrabold leading-snug">Brasília · DF</p>
-            <p className="text-[15px] text-placa-suave">Atendimento para todo o Brasil</p>
-          </div>
-          <div className="border-t-2 border-junta pt-5">
-            <p className="text-lg leading-relaxed text-grafite">Escolha o tipo de projeto e veja quanto tempo leva.</p>
-            <button
-              onClick={() => onNavigate('prazo')}
-              className="mt-3 inline-flex items-center gap-2 text-lg font-bold text-placa underline decoration-2 underline-offset-[6px] decoration-ciano hover:decoration-placa cursor-pointer"
-            >
-              Estimar o prazo do seu projeto
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
-        </motion.aside>
+          <ChipDiagram
+            pins={SERVICE_PINS}
+            outHref={whatsappLink(DEFAULT_MESSAGE)}
+            activeId={hover}
+            onHover={setHover}
+            drawIn
+            delay={delay}
+            className="mx-auto hidden w-full max-w-[600px] sm:block"
+          />
+          <ul className="grid grid-cols-2 gap-2 sm:hidden">
+            {SERVICE_PINS.map((p, i) => (
+              <li key={p.id}>
+                <a href={p.href} onClick={(e) => { e.preventDefault(); onNavigate(p.href.slice(1)); }} className="flex h-full flex-col gap-1 border border-cota-forte bg-folha p-3">
+                  <span className="mono text-[13px] text-texto-fraco">PINO 0{i + 1}</span>
+                  <span className="font-semibold leading-tight">{p.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </section>
   );

@@ -7,20 +7,20 @@ related_targets: []
 
 # Surface: página única (index.html → src/App.tsx)
 
-Modo: Persuade. Público misto e leigo; ação principal: chamar no WhatsApp. Estimador de prazo mantido (e agora exibido). Bloqueio de cópia e tela de carregamento mantidos; carregamento redesenhado.
+Modo: Persuade. Público misto e leigo; ação principal: chamar no WhatsApp. Estimador de prazo, bloqueio de cópia e tela de carregamento mantidos. Estética fixada pelo dono: bem tech.
 
 ## Direction contract
 
-THESIS: o site como o sistema de endereçamento do Plano Piloto: cada serviço tem placa, bloco e seta, ninguém se perde. Recusa o hero tech escuro com partículas e a grade de cards iguais.
+THESIS: a datechnologia como um componente de engenharia documentado num datasheet: pinagem, parâmetros e curva característica. Recusa o template tech escuro com partículas, vidro e cards iguais.
 
-OWN-WORLD: chão de concreto claro (#E6E4DE) com textura de forma de madeira sutil; placas esmaltadas azul-marinho (#14213D) de cantos arredondados e filete branco interno; placa verde de direção (#0B6B3A) só para ação/WhatsApp; ciano e violeta do logo só dentro das placas. Tipografia Overpass (letra de rodovia) e Overpass Mono para códigos de endereço e números.
+OWN-WORLD: fundo grafite #0a0e14 com grade técnica fina num módulo quadrado de 8px; linhas de cota e réguas finas #1e2733; ciano #00f5ff como sinal ativo, violeta #a855f7 do raio do logo como segundo sinal, laranja #ff6b1a só como marca de pino 1. Tipografia Geist (texto) e Geist Mono (pinos, códigos, números, tabelas). Sem brilho difuso: sinal é traço fino e ponto aceso.
 
-STORY: o visitante lê numa placa o que é feito, segue as setas para o bloco do seu problema, estima o prazo e chama no WhatsApp.
+STORY: o visitante vê o chip com quatro pinos de serviço, entende o que cada um faz na folha do serviço, ajusta os parâmetros do estimador e vê a curva de prazo, e sai pelo pino de saída: WhatsApp.
 
-FIRST VIEWPORT: placa gigante marinho ocupando ~70% da largura com o logo, nome e frase; abaixo, quatro lâminas-seta apontando para os blocos A–D; à direita/abaixo a placa verde "WhatsApp (61) 99948-7325 →" como ação principal.
+FIRST VIEWPORT: à esquerda, título enorme e frase; botão WhatsApp ciano sólido como pino de saída. À direita, diagrama SVG do chip com o logo no centro, quatro pinos de serviço rotulados e uma trilha até o pino WhatsApp, com um pulso de sinal percorrendo as trilhas.
 
-FORM: Endereço de Superquadra, 1º da lista; escolhido como pick. seed:2bde2af4594d53be
+FORM: Datasheet de Componente, 7º da lista; atribuído pelo sorteio. Raises: módulo quadrado rígido (Hoffmann), cada serviço com âncora própria na URL (HyperCard), pinagem que acompanha o scroll destacando o serviço ativo (Multiplano). seed:d4e098a55986afed
 
-Assinatura: as lâminas-seta deslizam como placas sendo encaixadas no poste (carregamento e hero, uma vez).
+Assinatura: pulso de sinal correndo pelas trilhas do chip; na carga, as trilhas se desenham e o chip liga.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

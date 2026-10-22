@@ -1,177 +1,102 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Logo } from './Logo';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
+import { Wordmark } from './Wordmark';
 
 interface LoadingScreenProps {
+  minDuration?: number;
   onComplete?: () => void;
-  minDuration?: number; // duration in milliseconds
 }
 
-export const LoadingScreen: React.FC<LoadingScreenProps> = ({
-  onComplete,
-  minDuration = 2200,
-}) => {
-  const [progress, setProgress] = useState<number>(0);
-  const [isFinished, setIsFinished] = useState<boolean>(false);
+// Assinatura de movimento: chapa de metal é rígida, então desacelera sem quique
+const EASE_IN = [0.2, 0, 0, 1] as const;
+const EASE_OUT = [0.3, 0, 1, 1] as const;
+
+/**
+ * Encenação: o poste sobe, a placa principal é encaixada, o logo acende,
+ * as lâminas-seta entram em cascata e um reflexo corre pela chapa esmaltada.
+ * Na saída o concreto é recolhido para cima, revelando a página.
+ */
+export const LoadingScreen: React.FC<LoadingScreenProps> = ({ minDuration = 1900, onComplete }) => {
+  const reduce = useReducedMotion();
+  const [done, setDone] = useState(false);
+  const duration = reduce ? 500 : minDuration;
 
   useEffect(() => {
-    const startTime = Date.now();
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const calculated = Math.min(100, Math.floor((elapsed / minDuration) * 100));
+    const t = setTimeout(() => setDone(true), duration);
+    return () => clearTimeout(t);
+  }, [duration]);
 
-      setProgress(calculated);
-
-      if (elapsed >= minDuration) {
-        clearInterval(interval);
-        setTimeout(() => {
-          setIsFinished(true);
-          if (onComplete) onComplete();
-        }, 300);
-      }
-    }, 25);
-
-    return () => clearInterval(interval);
-  }, [minDuration, onComplete]);
+  const a = (delay: number, from: Record<string, number>, dur = 0.5) =>
+    reduce
+      ? { initial: false as const }
+      : { initial: from, animate: { x: 0, y: 0, opacity: 1, scaleY: 1, scale: 1 }, transition: { duration: dur, ease: EASE_IN, delay } };
 
   return (
-    <AnimatePresence>
-      {!isFinished && (
+    <AnimatePresence onExitComplete={onComplete}>
+      {!done && (
         <motion.div
-          key="preloader"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#030712] overflow-hidden select-none"
+          key="carregamento"
+          role="status"
+          aria-label="Carregando datechnologia"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-concreto"
+          initial={{ clipPath: 'inset(0 0 0% 0)' }}
+          exit={reduce ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)' }}
+          transition={{ duration: 0.55, ease: EASE_OUT }}
         >
-          {/* Subtle Ambient Radial Glow */}
-          <div className="absolute w-[500px] h-[500px] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none -top-10 -left-10" />
-          <div className="absolute w-[500px] h-[500px] rounded-full bg-purple-600/10 blur-[130px] pointer-events-none -bottom-10 -right-10" />
-
-          {/* Background Grid Accent */}
-          <div 
-            className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"
-          />
-
-          <div className="relative flex flex-col items-center z-10">
-            
-            {/* Logo Container with Orbiting Rings */}
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center mb-8">
-              
-              {/* Outer Glowing Pulsing Aura */}
-              <motion.div
-                animate={{
-                  scale: [1, 1.08, 1],
-                  opacity: [0.35, 0.6, 0.35],
-                }}
-                transition={{
-                  duration: 2.4,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/20 via-purple-500/20 to-blue-500/20 blur-xl"
-              />
-
-              {/* Orbiting Ring 1 (Clockwise Cyan Gradient with glowing head) */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  duration: 2.2,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute inset-2 rounded-full p-[2px]"
-                style={{
-                  background: 'conic-gradient(from 0deg, transparent 0%, #00f5ff 70%, #9333ea 95%, transparent 100%)',
-                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                  WebkitMaskComposite: 'xor',
-                  maskComposite: 'exclude',
-                }}
-              />
-
-              {/* Orbiting Ring 2 (Counter-Clockwise Dashed Ring) */}
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute inset-5 rounded-full border border-dashed border-purple-400/40"
-              />
-
-              {/* Orbiting Dot 1 */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  duration: 2.2,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute inset-2 flex items-start justify-center"
-              >
-                <div className="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#00f5ff]" />
-              </motion.div>
-
-              {/* Orbiting Dot 2 */}
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute inset-6 flex items-end justify-center"
-              >
-                <div className="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc]" />
-              </motion.div>
-
-              {/* Centered Brand Logo */}
-              <motion.div
-                initial={{ scale: 0.85, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
-                className="relative z-10 flex items-center justify-center"
-              >
-                <Logo size={104} glow={true} />
-              </motion.div>
-            </div>
-
-            {/* Brand Title */}
+          <motion.div
+            className="relative flex w-[min(86vw,440px)] flex-col items-start"
+            exit={reduce ? undefined : { y: -40, opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
+          >
+            {/* Poste */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="text-center"
-            >
-              <div className="text-2xl font-extrabold tracking-wider text-white font-mono flex items-center justify-center gap-1">
-                <span>datechnologia</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse ml-0.5"></span>
-              </div>
-              <div className="text-xs font-mono text-cyan-400/80 mt-1 uppercase tracking-widest">
-                Soluções em Tecnologia
-              </div>
+              aria-hidden
+              {...a(0, { scaleY: 0 }, 0.45)}
+              style={{ originY: 1 }}
+              className="absolute left-6 top-4 h-[150%] w-3 rounded-t-sm bg-gradient-to-r from-[#8d929c] via-[#d5d8de] to-[#7d828c]"
+            />
+
+            {/* Placa principal */}
+            <motion.div {...a(0.3, { x: -48, opacity: 0 }, 0.5)} className="placa relative w-full overflow-hidden px-7 py-7">
+              <motion.div {...a(0.62, { scale: 0.85, opacity: 0 }, 0.35)}>
+                <Wordmark markSize={56} className="text-[1.7rem] sm:text-3xl" />
+              </motion.div>
+
+              {/* Reflexo da chapa esmaltada (camada ambiente) */}
+              {!reduce && (
+                <motion.span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                  initial={{ x: '0%' }}
+                  animate={{ x: '450%' }}
+                  transition={{ duration: 1.1, ease: [0.4, 0, 0.2, 1], delay: 0.85 }}
+                />
+              )}
+
+              {/* Progresso */}
+              <motion.span
+                aria-hidden
+                className="absolute bottom-0 left-0 h-1.5 bg-ciano"
+                initial={{ width: '0%' }}
+                animate={{ width: '100%' }}
+                transition={{ duration: duration / 1000, ease: 'linear' }}
+              />
             </motion.div>
 
-            {/* Progress Bar & Percentage */}
-            <div className="w-64 sm:w-72 mt-7 flex flex-col items-center gap-2">
-              <div className="w-full h-1.5 bg-slate-900/90 rounded-full p-[1px] border border-slate-800 overflow-hidden shadow-inner">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 rounded-full shadow-[0_0_12px_rgba(6,182,212,0.8)]"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-
-              <div className="w-full flex items-center justify-between text-[11px] font-mono text-slate-400 pt-0.5">
-                <span className="text-cyan-400 flex items-center gap-1.5">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                  Carregando sistemas...
-                </span>
-                <span className="text-slate-300 font-bold">{progress}%</span>
-              </div>
-            </div>
-
-          </div>
+            {/* Lâminas-seta */}
+            {['Sites e sistemas', 'Aplicativos', 'Automação'].map((label, i) => (
+              <motion.div
+                key={label}
+                {...a(0.78 + i * 0.09, { x: -32, opacity: 0 }, 0.4)}
+                className="placa lamina mt-2.5 flex h-12 items-center gap-3 pl-5 pr-10 font-semibold"
+                style={{ width: `${78 - i * 9}%` }}
+              >
+                <span className="truncate">{label}</span>
+                <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-ciano" />
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

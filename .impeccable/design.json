@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T12:00:00Z",
+  "title": "Design System: datechnologia",
+  "extensions": {
+    "colorMeta": {
+      "concreto": { "role": "neutral", "displayName": "Concreto", "canonical": "#e6e4de", "tonalRamp": ["#2a2925", "#45433d", "#625f57", "#807c73", "#9f9b91", "#c9c6bd", "#e6e4de", "#f6f5f2"] },
+      "concreto-claro": { "role": "neutral", "displayName": "Concreto Claro", "canonical": "#f1f0ec" },
+      "concreto-escuro": { "role": "neutral", "displayName": "Concreto Escuro", "canonical": "#c9c6bd" },
+      "junta": { "role": "neutral", "displayName": "Junta", "canonical": "#b3afa4" },
+      "grafite": { "role": "neutral", "displayName": "Grafite", "canonical": "#23262d", "tonalRamp": ["#15171b", "#23262d", "#363940", "#4a4d55", "#686b73", "#8c8f96", "#b5b7bc", "#e2e3e6"] },
+      "grafite-suave": { "role": "neutral", "displayName": "Grafite Suave", "canonical": "#4a4d55" },
+      "placa": { "role": "primary", "displayName": "Marinho de Placa", "canonical": "#14213d", "tonalRamp": ["#0c1529", "#14213d", "#22345c", "#34497b", "#526a9c", "#7b90bb", "#b9c3d8", "#f4f6fa"] },
+      "placa-funda": { "role": "primary", "displayName": "Marinho Fundo", "canonical": "#0c1529" },
+      "placa-texto": { "role": "primary", "displayName": "Branco Esmalte", "canonical": "#f4f6fa" },
+      "placa-suave": { "role": "primary", "displayName": "Azul Lavado", "canonical": "#b9c3d8" },
+      "direcao": { "role": "secondary", "displayName": "Verde de Direção", "canonical": "#0b6b3a", "tonalRamp": ["#05301a", "#08552e", "#0b6b3a", "#1f8a52", "#46a874", "#7fc59d", "#d7eadf", "#f1f8f4"] },
+      "direcao-funda": { "role": "secondary", "displayName": "Verde Fundo", "canonical": "#08552e" },
+      "direcao-clara": { "role": "secondary", "displayName": "Verde Lavado", "canonical": "#d7eadf" },
+      "ciano": { "role": "tertiary", "displayName": "Ciano Refletivo", "canonical": "#00d8e6" },
+      "violeta": { "role": "tertiary", "displayName": "Violeta do Logo", "canonical": "#9333ea" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Só o título do hero, dentro da placa gigante." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de seção em marinho sobre concreto." },
+      "title": { "displayName": "Title", "purpose": "Títulos de placa de serviço e legendas do estimador." },
+      "body": { "displayName": "Body", "purpose": "Parágrafos, 48–60ch." },
+      "label": { "displayName": "Label", "purpose": "Navegação, lâminas, opções." },
+      "code": { "displayName": "Código", "purpose": "Letras de bloco, números, prazos e telefone." }
+    },
+    "shadows": [
+      { "name": "placa", "value": "inset 0 0 0 5px #14213d, inset 0 0 0 7px rgb(244 246 250 / 0.92), 0 1px 0 rgb(255 255 255 / 0.6), 0 14px 28px -12px rgb(12 21 41 / 0.45)", "purpose": "Filete interno e assentamento da placa marinho." },
+      { "name": "placa-verde", "value": "inset 0 0 0 5px #0b6b3a, inset 0 0 0 7px rgb(255 255 255 / 0.92), 0 14px 28px -12px rgb(8 85 46 / 0.5)", "purpose": "Placa de ação do WhatsApp." },
+      { "name": "lamina", "value": "drop-shadow(0 12px 14px rgb(12 21 41 / 0.28))", "purpose": "Filtro que segue a ponta recortada da lâmina-seta." },
+      { "name": "parafuso", "value": "0 1px 1px rgb(0 0 0 / 0.35)", "purpose": "Parafusos de fixação de 9px." }
+    ],
+    "motion": [
+      { "name": "ease-placa", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Encaixe rígido das placas, sem quique." },
+      { "name": "encaixe", "value": "translateX(-36px) → 0, 450ms, escalonado 70ms, uma vez", "purpose": "Entrada das lâminas no hero e na tela de carregamento." },
+      { "name": "estado", "value": "150ms", "purpose": "Hover de cor e avanço de seta (4px)." },
+      { "name": "frase", "value": "280ms, y 16px", "purpose": "Troca da frase rotativa a cada 2.8s." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Placa",
+      "kind": "card",
+      "refersTo": "placa",
+      "description": "Chapa esmaltada marinho com filete branco interno, para toda mensagem de destaque.",
+      "html": "<div class=\"ds-placa\"><span class=\"ds-parafuso\"></span><h3>Sites, aplicativos e sistemas sob medida</h3><p>Atendimento direto com quem desenvolve.</p></div>",
+      "css": ".ds-placa { position: relative; background: #14213d; color: #f4f6fa; border-radius: 14px; padding: 28px 32px; font-family: Overpass, system-ui, sans-serif; box-shadow: inset 0 0 0 5px #14213d, inset 0 0 0 7px rgb(244 246 250 / 0.92), 0 1px 0 rgb(255 255 255 / 0.6), 0 14px 28px -12px rgb(12 21 41 / 0.45); } .ds-placa h3 { margin: 0; font-weight: 900; font-size: 2rem; line-height: 0.95; letter-spacing: -0.03em; } .ds-placa p { margin: 12px 0 0; color: #b9c3d8; font-size: 1.125rem; } .ds-parafuso { position: absolute; top: 16px; right: 16px; width: 9px; height: 9px; border-radius: 999px; background: radial-gradient(circle at 35% 35%, #e9edf3, #8e97a8 70%); box-shadow: 0 1px 1px rgb(0 0 0 / 0.35); }"
+    },
+    {
+      "name": "Lâmina-seta",
+      "kind": "nav",
+      "refersTo": "placa",
+      "description": "Placa com ponta de flecha recortada que leva a um bloco.",
+      "html": "<a class=\"ds-lamina\" href=\"#\"><span class=\"ds-codigo\">A</span><span>Sites e sistemas web</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#00d8e6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-lamina { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 40px 12px 20px; background: #14213d; color: #f4f6fa; text-decoration: none; font-family: Overpass, system-ui, sans-serif; font-weight: 600; font-size: 17px; border-radius: 12px 0 0 12px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); filter: drop-shadow(0 12px 14px rgb(12 21 41 / 0.28)); transition: background 150ms; } .ds-lamina svg { margin-left: auto; transition: transform 150ms; } .ds-lamina:hover { background: #0c1529; } .ds-lamina:hover svg { transform: translateX(4px); } .ds-lamina:focus-visible { outline: 3px solid #0b6b3a; outline-offset: 3px; } .ds-codigo { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; background: #f4f6fa; color: #14213d; font-family: 'Overpass Mono', ui-monospace, monospace; font-weight: 700; font-size: 1.125rem; }"
+    },
+    {
+      "name": "Botão WhatsApp",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "Ação principal compacta, na barra de navegação.",
+      "html": "<a class=\"ds-btn-whatsapp\" href=\"#\">WhatsApp</a>",
+      "css": ".ds-btn-whatsapp { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 10px; background: #0b6b3a; color: #fff; font-family: Overpass, system-ui, sans-serif; font-weight: 700; text-decoration: none; transition: background 150ms; } .ds-btn-whatsapp:hover { background: #08552e; } .ds-btn-whatsapp:focus-visible { outline: 3px solid #0b6b3a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Opção",
+      "kind": "chip",
+      "refersTo": "opcao",
+      "description": "Opção de rádio do estimador; selecionada vira placa.",
+      "html": "<label class=\"ds-opcao\"><input type=\"radio\" name=\"ds\"> Site ou sistema web</label><label class=\"ds-opcao ds-opcao-ativa\"><input type=\"radio\" name=\"ds\" checked> Aplicativo</label>",
+      "css": ".ds-opcao { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 16px; margin-bottom: 10px; border: 2px solid #b3afa4; border-radius: 10px; background: #f1f0ec; color: #23262d; font-family: Overpass, system-ui, sans-serif; font-weight: 600; cursor: pointer; transition: border-color 150ms, background 150ms; } .ds-opcao input { position: absolute; opacity: 0; } .ds-opcao:hover { border-color: rgb(20 33 61 / 0.5); } .ds-opcao:focus-within { outline: 3px solid #0b6b3a; outline-offset: 2px; } .ds-opcao-ativa { border-color: #14213d; background: #14213d; color: #f4f6fa; }"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Links da barra fixa; o ativo vira plaquinha marinho.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"location\">Serviços</a><a href=\"#\">Prazo</a><a href=\"#\">Contato</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; padding: 12px; background: rgb(241 240 236 / 0.95); border-bottom: 2px solid #b3afa4; font-family: Overpass, system-ui, sans-serif; } .ds-nav a { padding: 8px 12px; border-radius: 6px; font-size: 15px; font-weight: 600; color: #4a4d55; text-decoration: none; transition: background 150ms, color 150ms; } .ds-nav a:hover { background: rgb(201 198 189 / 0.6); color: #23262d; } .ds-nav a[aria-current] { background: #14213d; color: #f4f6fa; } .ds-nav a:focus-visible { outline: 3px solid #0b6b3a; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Endereço de Superquadra",
+    "overview": "O site é sinalizado como o Plano Piloto de Brasília: cada serviço tem placa, bloco e seta, e ninguém se perde. O chão é concreto aparente claro, com a marca sutil das tábuas da forma de madeira. Sobre esse chão estão fixadas placas esmaltadas azul-marinho, de cantos arredondados e filete branco interno, presas por parafusos e penduradas num poste metálico. A placa verde de direção é reservada para a ação — o WhatsApp. O movimento é o de uma chapa rígida sendo encaixada no poste, uma única vez, sem quique.",
+    "keyCharacteristics": [
+      "Chão de concreto claro com textura de forma de madeira, nunca fundo escuro.",
+      "Placa esmaltada marinho com filete branco interno como único contêiner de destaque.",
+      "Lâmina-seta (placa com ponta de flecha recortada) para todo caminho de navegação.",
+      "Verde de direção exclusivo para contato/WhatsApp.",
+      "Overpass, a letra de rodovia, em pesos altos; Overpass Mono para códigos de bloco, números e telefone."
+    ],
+    "rules": [
+      { "name": "The Placa Verde Rule", "body": "Verde de direção só aparece onde há contato. Se não leva ao WhatsApp, a e-mail ou ao foco do teclado, não é verde.", "section": "colors" },
+      { "name": "The Tinta Refletiva Rule", "body": "Ciano e violeta só existem dentro de uma placa marinho. Sobre concreto eles não têm contraste nem sentido.", "section": "colors" },
+      { "name": "The Letra de Rodovia Rule", "body": "Títulos são sempre 800 ou 900 com tracking negativo; nunca título fino.", "section": "typography" },
+      { "name": "The Endereço Rule", "body": "Todo código, letra de bloco, número de prazo ou telefone vai em Overpass Mono tabular.", "section": "typography" },
+      { "name": "The Chapa Fixada Rule", "body": "Só placas têm sombra. Opções, links e campos sobre concreto são planos, definidos por borda de junta de 2px.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do colocar toda mensagem de destaque dentro de uma placa marinho com filete (raio de 14px).",
+      "Do usar a lâmina-seta para todo caminho que leva a outro bloco ou ao contato.",
+      "Do reservar o verde de direção (#0b6b3a) para contato e foco.",
+      "Do escrever códigos, letras de bloco, prazos e telefone em Overpass Mono tabular.",
+      "Do separar seções com junta de 2px e alternância concreto / concreto claro.",
+      "Do animar só o encaixe das placas: deslize de 36px da esquerda, 450ms, cubic-bezier(0.2, 0, 0, 1), escalonado em 70ms, uma vez, e nada sob prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't usar fundo escuro de página, partículas ou o hero tech genérico; o chão é concreto claro.",
+      "Don't montar grades de cartões iguais; serviços são blocos endereçados em lista.",
+      "Don't usar ciano ou violeta fora de uma placa marinho.",
+      "Don't dar sombra a elementos que não sejam placas.",
+      "Don't usar quique ou mola nas placas: chapa de metal é rígida.",
+      "Don't escrever o nome da marca com maiúscula: sempre \"datechnologia\"."
+    ]
+  }
+}

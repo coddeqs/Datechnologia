@@ -1,124 +1,106 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Logo } from './Logo';
+import { Wordmark } from './Wordmark';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { whatsappLink, DEFAULT_MESSAGE } from '../lib';
+
+const LINKS = [
+  { id: 'sobre', label: 'Quem somos' },
+  { id: 'servicos', label: 'Serviços' },
+  { id: 'prazo', label: 'Estimar prazo' },
+  { id: 'contato', label: 'Contato' },
+];
 
 interface NavbarProps {
   activeTab: string;
-  setActiveTab: (tab: string) => void;
+  setActiveTab: (id: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab }) => {
-  const [scrolled, setScrolled] = useState<boolean>(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navItems = [
-    { id: 'home', label: 'Início' },
-    { id: 'sobre', label: 'Sobre' },
-    { id: 'servicos', label: 'Serviços' },
-    { id: 'contato', label: 'Contato' },
-  ];
-
-  const handleNavClick = (id: string) => {
+  const go = (id: string) => {
+    setOpen(false);
     setActiveTab(id);
-    setMobileMenuOpen(false);
-
-    if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const section = document.getElementById(id);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
   };
 
   return (
-    <header
-      id="main-header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#050714]/95 backdrop-blur-xl border-b border-slate-800/90 shadow-xl shadow-black/50 py-3'
-          : 'bg-[#050714]/80 backdrop-blur-lg border-b border-slate-800/40 py-4 sm:py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand / Logo */}
+    <header className="sticky top-0 z-50 bg-concreto-claro/95 border-b-2 border-junta">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Principal">
         <button
-          onClick={() => handleNavClick('home')}
-          className="flex items-center gap-3 text-left group focus:outline-none cursor-pointer"
+          onClick={() => go('home')}
+          className="placa flex h-11 items-center px-3.5 text-lg cursor-pointer"
+          aria-label="datechnologia, voltar ao início"
         >
-          <div className="flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
-            <Logo size={42} />
-          </div>
-          <div className="flex flex-col justify-center">
-            <div className="font-extrabold text-xl tracking-tight text-white flex items-center font-mono leading-tight">
-              <span>da</span>
-              <span className="text-[#00f5ff]">technologia</span>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00f5ff] animate-pulse ml-1.5"></span>
-            </div>
-            <div className="text-[10px] font-semibold text-slate-400 tracking-[0.22em] uppercase mt-0.5">
-              Soluções em Tecnologia
-            </div>
-          </div>
+          <Wordmark markSize={26} />
         </button>
 
-        {/* Desktop Navigation */}
-        <nav id="desktop-nav" className="hidden lg:flex items-center gap-1 bg-slate-900/70 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-md">
-          {navItems.map((item) => {
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? 'text-white bg-gradient-to-r from-cyan-500/20 to-blue-600/20 border border-cyan-500/30 text-cyan-300 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+        <ul className="hidden items-center gap-1 md:flex">
+          {LINKS.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                onClick={(e) => { e.preventDefault(); go(l.id); }}
+                aria-current={activeTab === l.id ? 'location' : undefined}
+                className={`rounded-md px-3 py-2 text-[15px] font-semibold transition-colors duration-150 ${
+                  activeTab === l.id
+                    ? 'bg-placa text-placa-texto'
+                    : 'text-grafite-suave hover:bg-concreto-escuro/60 hover:text-grafite'
                 }`}
               >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-        {/* Mobile menu toggle */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white cursor-pointer"
-          aria-label="Abrir menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mt-3 px-4 pb-6 pt-2 bg-[#080b1e]/95 backdrop-blur-2xl border-b border-slate-800 shadow-2xl transition-all">
-          <div className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`text-left px-4 py-3 rounded-xl text-base font-medium transition-colors cursor-pointer ${
-                  activeTab === item.id
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-                    : 'text-slate-300 hover:bg-slate-800/60'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+        <div className="flex items-center gap-2">
+          <a
+            href={whatsappLink(DEFAULT_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex h-11 items-center gap-2 rounded-[10px] bg-direcao px-4 font-bold text-white transition-colors duration-150 hover:bg-direcao-funda"
+          >
+            <WhatsAppIcon className="h-5 w-5" size={20} />
+            WhatsApp
+          </a>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border-2 border-placa text-placa md:hidden cursor-pointer"
+            aria-expanded={open}
+            aria-controls="menu-movel"
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+      </nav>
+
+      {open && (
+        <ul id="menu-movel" className="border-t-2 border-junta bg-concreto-claro px-4 pb-4 pt-2 md:hidden">
+          {LINKS.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                onClick={(e) => { e.preventDefault(); go(l.id); }}
+                className="block border-b border-junta/60 py-3.5 text-lg font-semibold text-grafite"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-3">
+            <a
+              href={whatsappLink(DEFAULT_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-12 items-center justify-center gap-2 rounded-[10px] bg-direcao font-bold text-white"
+            >
+              <WhatsAppIcon className="h-5 w-5" size={20} />
+              Falar no WhatsApp
+            </a>
+          </li>
+        </ul>
       )}
     </header>
   );

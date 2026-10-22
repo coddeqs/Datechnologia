@@ -5,24 +5,27 @@
 
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
-import { ParticleBackground } from './components/ParticleBackground';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Services } from './components/Services';
+import { Estimator } from './components/Estimator';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { ESTIMATOR_SERVICES } from './data/content';
+
+const LOADING_MS = 1900;
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
-  const [initialService, setInitialService] = useState<string>('Sistemas Web & PC');
-  const [initialMessage, setInitialMessage] = useState<string>('');
+  const [estimatorService, setEstimatorService] = useState<string>(ESTIMATOR_SERVICES[0].id);
+  const [estimatorFeatures, setEstimatorFeatures] = useState<string[]>([]);
 
-  // Scroll spy to update active navigation tab automatically
+  // Scroll spy para marcar a seção ativa na navegação
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'sobre', 'servicos', 'contato'];
+      const sections = ['home', 'sobre', 'servicos', 'prazo', 'contato'];
       const scrollPosition = window.scrollY + 250;
 
       for (const sectionId of sections) {
@@ -42,7 +45,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Prevent copying text, context menu, and dragging across the website
+  // Bloqueia cópia e seleção de texto fora dos campos de formulário
   useEffect(() => {
     const handleCopy = (e: ClipboardEvent) => {
       const activeEl = document.activeElement;
@@ -70,48 +73,40 @@ export default function App() {
   }, []);
 
   const handleNavigate = (sectionId: string) => {
-    setActiveTab(sectionId);
     if (sectionId === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleSelectService = (serviceName: string) => {
-    setInitialService(serviceName);
-    setInitialMessage(`Olá! Tenho interesse no serviço de ${serviceName}. Gostaria de entender melhor a viabilidade técnica e valores.`);
-    handleNavigate('contato');
+  const handleEstimate = (estimatorId: string) => {
+    setEstimatorService(estimatorId);
+    handleNavigate('prazo');
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050714] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
-      {/* Mandatory Splash / Loading Screen on reload with spinning orbit ring around the logo */}
-      <LoadingScreen minDuration={2200} />
+    <div className="relative min-h-screen">
+      <LoadingScreen minDuration={LOADING_MS} />
 
-      {/* Interactive Physics Particle Background */}
-      <ParticleBackground />
-
-      {/* Navigation Header */}
       <Navbar activeTab={activeTab} setActiveTab={handleNavigate} />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10">
-        <Hero onNavigate={handleNavigate} />
+      <main>
+        <Hero onNavigate={handleNavigate} delay={LOADING_MS / 1000 + 0.2} />
         <About />
-        <Services onSelectService={handleSelectService} />
-        <ContactSection initialService={initialService} initialMessage={initialMessage} />
+        <Services onEstimate={handleEstimate} />
+        <Estimator
+          serviceId={estimatorService}
+          onServiceChange={setEstimatorService}
+          features={estimatorFeatures}
+          onFeaturesChange={setEstimatorFeatures}
+        />
+        <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
 
-      {/* Floating Instant WhatsApp Component with Smart Docking & Mobile Bubble */}
       <FloatingWhatsApp />
     </div>
   );
 }
-

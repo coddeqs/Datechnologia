@@ -1,108 +1,167 @@
 @import "tailwindcss";
+@import "@fontsource/overpass/400.css";
+@import "@fontsource/overpass/600.css";
+@import "@fontsource/overpass/800.css";
+@import "@fontsource/overpass/900.css";
+@import "@fontsource/overpass-mono/500.css";
+@import "@fontsource/overpass-mono/700.css";
+
+/* Endereço de Superquadra — concreto, placa esmaltada, placa verde de direção */
+@theme {
+  --font-sans: 'Overpass', system-ui, sans-serif;
+  --font-mono: 'Overpass Mono', ui-monospace, monospace;
+
+  --color-concreto: #e6e4de;
+  --color-concreto-claro: #f1f0ec;
+  --color-concreto-escuro: #c9c6bd;
+  --color-junta: #b3afa4;
+  --color-grafite: #23262d;
+  --color-grafite-suave: #4a4d55;
+
+  --color-placa: #14213d;
+  --color-placa-funda: #0c1529;
+  --color-placa-texto: #f4f6fa;
+  --color-placa-suave: #b9c3d8;
+
+  --color-direcao: #0b6b3a;
+  --color-direcao-funda: #08552e;
+  --color-direcao-clara: #d7eadf;
+
+  --color-ciano: #00d8e6;
+  --color-violeta: #9333ea;
+
+  --ease-placa: cubic-bezier(0.2, 0, 0, 1);
+}
 
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
-  
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
+    background: var(--color-concreto);
+    color: var(--color-grafite);
+    accent-color: var(--color-direcao);
+    caret-color: var(--color-direcao);
   }
 
   body {
-    background-color: #050714;
-    color: #f1f5f9;
+    background-color: var(--color-concreto);
+    /* Forma de madeira do concreto aparente: tábuas horizontais muito sutis */
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0 63px, rgb(35 38 45 / 0.035) 63px 64px),
+      radial-gradient(rgb(35 38 45 / 0.05) 1px, transparent 1.2px);
+    background-size: 100% 64px, 7px 7px;
     overflow-x: hidden;
-    /* Prevent text selection and copying */
+    -webkit-font-smoothing: antialiased;
+    /* Bloqueio de seleção e cópia (decisão do dono) */
     -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
 
-  /* Allow normal typing and text selection inside input fields and textareas */
   input, textarea, [contenteditable="true"] {
     -webkit-user-select: text;
-    -moz-user-select: text;
-    -ms-user-select: text;
     user-select: text;
   }
 
-  /* Custom Modern Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
+  ::selection {
+    background: var(--color-ciano);
+    color: var(--color-placa);
   }
-  ::-webkit-scrollbar-track {
-    background: #070918;
+
+  :focus-visible {
+    outline: 3px solid var(--color-direcao);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
+
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: var(--color-concreto-escuro); }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 4px;
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: var(--color-placa);
+    border: 3px solid var(--color-concreto-escuro);
+    border-radius: 8px;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #3b82f6;
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-direcao); }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  /* Placa esmaltada: cantos arredondados, filete interno branco, leve relevo de chapa */
+  .placa {
+    position: relative;
+    background: var(--color-placa);
+    color: var(--color-placa-texto);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 0 0 5px var(--color-placa),
+      inset 0 0 0 7px rgb(244 246 250 / 0.92),
+      0 1px 0 rgb(255 255 255 / 0.6),
+      0 14px 28px -12px rgb(12 21 41 / 0.45);
+  }
+
+  .placa-verde {
+    position: relative;
+    background: var(--color-direcao);
+    color: #fff;
+    border-radius: 14px;
+    box-shadow:
+      inset 0 0 0 5px var(--color-direcao),
+      inset 0 0 0 7px rgb(255 255 255 / 0.92),
+      0 14px 28px -12px rgb(8 85 46 / 0.5);
+  }
+
+  /* Lâmina-seta: placa com ponta de flecha recortada */
+  /* O filete branco acompanha a ponta: duas camadas recortadas por baixo do conteúdo */
+  .lamina {
+    --tip: 22px;
+    isolation: isolate;
+    border-radius: 12px 0 0 12px;
+    box-shadow: none;
+    filter: drop-shadow(0 12px 14px rgb(12 21 41 / 0.28));
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+  }
+  .lamina::before,
+  .lamina::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 7px 0 0 7px;
+  }
+  .lamina::before {
+    inset: 5px;
+    background: rgb(244 246 250 / 0.92);
+    clip-path: polygon(0 0, calc(100% - var(--tip) + 2px) 0, 100% 50%, calc(100% - var(--tip) + 2px) 100%, 0 100%);
+  }
+  .lamina::after {
+    inset: 7px 8px 7px 7px;
+    background: inherit;
+    clip-path: polygon(0 0, calc(100% - var(--tip) + 3px) 0, 100% 50%, calc(100% - var(--tip) + 3px) 100%, 0 100%);
+  }
+
+  /* Parafuso de fixação da placa */
+  .parafuso {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 35%, #e9edf3, #8e97a8 70%);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+  }
+
+  .codigo {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
   }
 }
 
-/* Glassmorphism Classes */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.glass-panel-hover:hover {
-  background: rgba(22, 33, 62, 0.7);
-  border-color: rgba(56, 189, 248, 0.3);
-  box-shadow: 0 12px 40px -10px rgba(14, 165, 233, 0.15);
-}
-
-.glow-ambient {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(100px);
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: screen;
-}
-
-/* Gradient Texts */
-.text-gradient-cyan {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-blue {
-  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Blinking cursor animation */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.animate-cursor {
-  animation: blink 0.9s infinite;
-}
-
-/* Float animations */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(1deg); }
-}
-
-.animate-float-slow {
-  animation: floatSlow 8s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

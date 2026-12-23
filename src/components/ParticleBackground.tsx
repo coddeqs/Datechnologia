@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+﻿import React, { useEffect, useRef } from 'react';
 
 interface Particle {
   x: number;
@@ -76,15 +76,12 @@ export const ParticleBackground: React.FC = () => {
       const connectionDistance = 120;
       const mouseInteractionRadius = 140;
 
-      // Update and draw particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Move
         p.x += p.vx;
         p.y += p.vy;
 
-        // Bounce on boundaries
         if (p.x < 0) {
           p.x = 0;
           p.vx *= -1;
@@ -101,7 +98,6 @@ export const ParticleBackground: React.FC = () => {
           p.vy *= -1;
         }
 
-        // Mouse avoidance/attraction subtle physics
         if (mouse.x !== null && mouse.y !== null) {
           const dx = mouse.x - p.x;
           const dy = mouse.y - p.y;
@@ -114,17 +110,14 @@ export const ParticleBackground: React.FC = () => {
           }
         }
 
-        // Pulse alpha
         p.pulsePhase += p.pulseSpeed;
         const currentAlpha = p.baseAlpha + Math.sin(p.pulsePhase) * 0.15;
 
-        // Draw particle dot with glow
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(56, 189, 248, ${Math.max(0.1, currentAlpha)})`;
         ctx.fill();
 
-        // Connect to close particles
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
@@ -142,7 +135,6 @@ export const ParticleBackground: React.FC = () => {
           }
         }
 
-        // Connect to mouse if close
         if (mouse.x !== null && mouse.y !== null) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;

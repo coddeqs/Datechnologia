@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { PROFILE_INFO, TYPEWRITER_PHRASES } from '../data/content';
 import { ArrowRight, MessageSquare, Cpu, Layout, Smartphone, CheckCircle2, Terminal as TerminalIcon } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -15,7 +15,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const [telemetryCount, setTelemetryCount] = useState<number>(1420);
   const [activeTabCode, setActiveTabCode] = useState<'web' | 'mobile' | 'iot'>('web');
 
-  // Typewriter effect with smooth timing
   useEffect(() => {
     const currentPhrase = TYPEWRITER_PHRASES[phraseIndex];
     const typingSpeed = isDeleting ? 30 : 65;
@@ -38,7 +37,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, phraseIndex]);
 
-  // Activity tick simulation
   useEffect(() => {
     const interval = setInterval(() => {
       setTelemetryCount((prev) => prev + Math.floor(Math.random() * 4) + 1);
@@ -258,7 +256,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                       mqtt.<span className="text-cyan-300">publicar</span>(<span className="text-emerald-300">"equipamento/status"</span>, dados.<span className="text-blue-300">paraJSON</span>());
                     </p>
                     <p className="pl-4 text-emerald-400">
-                      // Status: Comunicação ativa e estável
                     </p>
                     <p className="text-cyan-400">&#125;</p>
                   </div>

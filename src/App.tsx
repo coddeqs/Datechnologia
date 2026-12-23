@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -19,7 +19,6 @@ export default function App() {
   const [initialService, setInitialService] = useState<string>('Sistemas Web & PC');
   const [initialMessage, setInitialMessage] = useState<string>('');
 
-  // Scroll spy to update active navigation tab automatically
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'sobre', 'servicos', 'contato'];
@@ -42,7 +41,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Prevent copying text, context menu, and dragging across the website
   useEffect(() => {
     const handleCopy = (e: ClipboardEvent) => {
       const activeEl = document.activeElement;

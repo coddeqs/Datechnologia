@@ -1,20 +1,24 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Datechnologia
 
-# Run and deploy your AI Studio app
+Plataforma web institucional e portfólio de soluções digitais da **Datechnologia** — desenvolvimento de sites, aplicativos e sistemas sob medida.
 
-This contains everything you need to run your app locally.
+## Tecnologias
 
-View your app in AI Studio: https://ai.studio/apps/f9080310-4ad9-4101-8297-97bd4d49264c
+- **React 19** + **TypeScript**
+- **Vite**
+- **Tailwind CSS v4**
+- **Motion** & **Lucide React**
+- **Express**
 
-## Run Locally
+## Como executar localmente
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+Para gerar a build de produção:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run build
+```

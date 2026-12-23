@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 
 interface LogoProps {
   className?: string;
@@ -86,7 +86,6 @@ export const Logo: React.FC<LogoProps> = ({
     );
   }
 
-  // Standalone official logo mark with tight, optically centered viewBox
   return (
     <svg
       width={size}

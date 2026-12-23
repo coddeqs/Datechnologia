@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PROFILE_INFO } from '../data/content';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -8,7 +8,6 @@ export const FloatingWhatsApp: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Clear timeout on unmount
   useEffect(() => {
     return () => {
       if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
